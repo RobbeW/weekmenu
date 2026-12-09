@@ -36,6 +36,7 @@ export function RecipeDialog(p: Props) {
   }, [p.open, p.recipe?.id, p.committedServings, p.profile.default_servings]);
 
   const r = p.recipe;
+  const photoCredit = r?.image?.local_path ? [r.image.attribution, r.image.licence].filter(Boolean).join(' · ') : '';
   const time = r ? timeLabel(r) : null;
   const options = p.profile.serving_options;
   const min = options[0]!;
@@ -125,8 +126,7 @@ export function RecipeDialog(p: Props) {
               </p>
             )}
             {r.provenance.author && <p className="recipe__note">Recept: {r.provenance.author}</p>}
-            {(r.image?.attribution || r.image?.licence) && <p className="recipe__note">Foto: {[r.image.attribution, r.image.licence].filter(Boolean).join(' · ')}</p>}
-            {r.provenance.source_type === 'owned' && !r.provenance.source_url && <p className="recipe__note">Illustratief demorecept; hoeveelheden zijn niet getest.</p>}
+            {photoCredit && <p className="recipe__note">Foto: {photoCredit}</p>}
           </div>
           <div className="recipe__footer">
             {p.isSelected ? (
