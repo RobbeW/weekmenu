@@ -141,7 +141,6 @@ button, textarea { font: inherit; color: inherit; }
 }
 .planner { display: grid; gap: var(--space-5); }
 .sidebar { display: none; }
-.demo-note { color: var(--muted); font-size: 12px; }
 
 @media (min-width: 1024px) {
   .topbar, .notice { padding-left: var(--space-6); padding-right: var(--space-6); }

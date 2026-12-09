@@ -9,7 +9,7 @@ const personalData = import.meta.glob<unknown>(['../../data/personal/catalogue.j
   eager: true, import: 'default',
 });
 
-export function buildEngine({ personal = true } = {}): { ctx: EngineContext; catalogue: Catalogue; demoRecipeIds: ReadonlySet<string> } {
+export function buildEngine({ personal = true } = {}): { ctx: EngineContext; catalogue: Catalogue } {
   const personalCatalogue = personal ? personalData['../../data/personal/catalogue.json'] : undefined;
   const personalTaxonomy = personalCatalogue ? personalData['../../data/personal/ingredients.json'] : undefined;
   const taxonomyList = ((personalTaxonomy ?? ingredientsJson) as { ingredients: TaxonomyEntry[] }).ingredients;
@@ -23,7 +23,6 @@ export function buildEngine({ personal = true } = {}): { ctx: EngineContext; cat
   const imports = catalogue.recipes.filter((r) => r.provenance.usage_scope === 'personal');
   return {
     catalogue,
-    demoRecipeIds: new Set(catalogueJson.demo ? catalogueJson.recipes.map((recipe) => recipe.id) : []),
     ctx: {
       recipes: new Map(catalogue.recipes.map((r) => [r.id, r])),
       // Retain legacy recipe IDs for saved plans while new choices use the personal collection.

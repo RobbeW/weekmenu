@@ -13,7 +13,7 @@ import { browserStorage, loadPlan, savePlan } from '../platform/storage';
 import { buildEngine } from './engine';
 
 const LOADER_MS = 450;
-const { ctx, catalogue, demoRecipeIds } = buildEngine();
+const { ctx, catalogue } = buildEngine();
 const storage = browserStorage();
 const initial = loadPlan(storage, ctx, catalogue.catalogue_version, 1);
 
@@ -89,7 +89,6 @@ export function App() {
     [plan],
   );
   const selectedCount = selected.filter(Boolean).length;
-  const showsDemo = plan.slots.some((slot) => slot.candidate_ids.some((id) => demoRecipeIds.has(id)));
   const rows = useMemo(() => groceryRows(plan, ctx), [plan]);
   const exportText = useMemo(() => serializeGroceries(rows, plan.excluded_grocery_keys), [rows, plan.excluded_grocery_keys]);
   const shareSupported = canNativeShare(exportText);
@@ -191,9 +190,6 @@ export function App() {
               onRefresh={() => runWithLoader([i], { type: 'REFRESH_SLOT', slot_id: SLOT_IDS[i]! })}
             />
           ))}
-          {showsDemo && (
-            <p className="demo-note">Bij illustratieve demorecepten zijn de hoeveelheden en bereidingen niet getest.</p>
-          )}
         </div>
         <aside className="sidebar" aria-labelledby="sidebar-title">
           <div className="sidebar__panel">
