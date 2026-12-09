@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="nl-BE">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0F5238" />
+    <title>Weekmenu</title>
+    <link rel="icon" type="image/png" href="./favicon.png" />
+    <style>
+      /* Launch mark: three plates overlap (three dishes sharing ingredients), a leaf lands in the shared centre.
+         Inline so the panel paints before the app; colours mirror src/styles/tokens.css. */
+      .launch {
+        position: fixed; inset: 0; z-index: 1000;
+        display: grid; place-items: center; align-content: center; gap: 20px;
+        background: #0F5238; color: #FFFFFF;
+      }
+      .launch__mark { width: clamp(132px, 11vw, 168px); height: auto; aspect-ratio: 1; overflow: visible; }
+      .launch__plate, .launch__leaf { transform-box: fill-box; transform-origin: center; opacity: 0; }
+      .launch__title {
+        margin: 0; opacity: 0;
+        font: 700 40px/1.1 'Alegreya', Georgia, 'Times New Roman', serif; letter-spacing: -0.5px;
+      }
+      .launch.is-playing .launch__plate { animation: launch-pop 400ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+      .launch.is-playing .launch__plate--b { animation-delay: 130ms; }
+      .launch.is-playing .launch__plate--c { animation-delay: 260ms; }
+      .launch.is-playing .launch__leaf { animation: launch-leaf 380ms cubic-bezier(0.22, 1, 0.36, 1) 390ms both; }
+      .launch.is-playing .launch__title { animation: launch-rise 420ms cubic-bezier(0.22, 1, 0.36, 1) 200ms both; }
+      .launch.is-leaving { opacity: 0; transition: opacity 240ms cubic-bezier(0.2, 0, 0, 1); }
+      @keyframes launch-pop { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
+      @keyframes launch-leaf { from { opacity: 0; transform: scale(0.3) rotate(-35deg); } to { opacity: 1; transform: none; } }
+      @keyframes launch-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+      @keyframes launch-fade { from { opacity: 0; } to { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) {
+        /* Same timing and order, fades only. */
+        .launch.is-playing .launch__plate,
+        .launch.is-playing .launch__leaf,
+        .launch.is-playing .launch__title { animation-name: launch-fade; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="launch" class="launch" aria-hidden="true">
+      <svg class="launch__mark" viewBox="0 0 120 120" focusable="false">
+        <circle class="launch__plate launch__plate--a" cx="46" cy="48" r="25" fill="rgb(255 255 255 / 0.06)" stroke="#FFFFFF" stroke-width="5" />
+        <circle class="launch__plate launch__plate--b" cx="74" cy="48" r="25" fill="rgb(255 255 255 / 0.06)" stroke="#CFE9D8" stroke-width="5" />
+        <circle class="launch__plate launch__plate--c" cx="60" cy="72" r="25" fill="rgb(255 255 255 / 0.06)" stroke="#95D4B3" stroke-width="5" />
+        <g class="launch__leaf">
+          <path d="M60 43c10 6 11 19 0 27-11-8-10-21 0-27z" fill="#FFFFFF" transform="rotate(32 60 56.5)" />
+          <path d="M60 47v21" stroke="#0F5238" stroke-width="2" stroke-linecap="round" transform="rotate(32 60 56.5)" />
+        </g>
+      </svg>
+      <p class="launch__title">Weekmenu</p>
+    </div>
+    <div id="root"></div>
+    <script>
+      // Launch: once per tab session, skipped in a hidden tab, skippable by any key, pointer press or drop.
+      (function () {
+        var el = document.getElementById('launch');
+        var root = document.getElementById('root');
+        var KEY = 'weekmenu.launch.seen';
+        var seen = false;
+        try { seen = sessionStorage.getItem(KEY) === '1'; } catch (e) {}
+        if (seen || document.visibilityState === 'hidden') { el.remove(); return; }
+        try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+        root.inert = true;
+        el.classList.add('is-playing');
+        var done = false;
+        var hold = setTimeout(function () { finish(false); }, 1300);
+        var events = ['keydown', 'pointerdown', 'drop'];
+        function skip(e) {
+          if (e.type === 'pointerdown') {
+            // The press only dismisses the launch; do not let its click land on the page underneath.
+            var swallow = function (ev) { ev.preventDefault(); ev.stopPropagation(); };
+            window.addEventListener('click', swallow, { capture: true, once: true });
+            setTimeout(function () { window.removeEventListener('click', swallow, true); }, 600);
+          }
+          finish(true);
+        }
+        function onHidden() { if (document.visibilityState === 'hidden') finish(true); }
+        function finish(now) {
+          if (done) return;
+          done = true;
+          clearTimeout(hold);
+          events.forEach(function (t) { window.removeEventListener(t, skip, true); });
+          document.removeEventListener('visibilitychange', onHidden);
+          root.inert = false;
+          if (now) { el.remove(); return; }
+          el.classList.add('is-leaving');
+          setTimeout(function () { el.remove(); }, 240);
+        }
+        events.forEach(function (t) { window.addEventListener(t, skip, true); });
+        document.addEventListener('visibilitychange', onHidden);
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

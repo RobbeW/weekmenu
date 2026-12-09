@@ -1,0 +1,25 @@
+# BEGIN AI IN DE KLAS LOCAL HARNESS
+/.harness/
+/HARNESS_START_HERE.md
+/AGENTS.md
+/brand_motion.md
+/.codex/config.toml
+/.codex/agents/explorer.toml
+/.codex/agents/builder.toml
+/.codex/agents/reviewer.toml
+/CLAUDE.md
+/CLAUDE.local.md
+/.claude/settings.local.json
+/.claude/agents/explorer.md
+/.claude/agents/builder.md
+/.claude/agents/reviewer.md
+/.claude/skills/grading-feedback/
+/.claude/skills/bordboek/
+/.venv/
+# END AI IN DE KLAS LOCAL HARNESS
+node_modules/
+dist/
+*.log
+__pycache__/
+/data/personal/
+/public/recipe-images/

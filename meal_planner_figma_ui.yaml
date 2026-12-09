@@ -1,0 +1,442 @@
+# Figma design brief — personal weekly meal planner
+# This specification is a design handoff, not an implementation contract.
+project:
+  working_title: Weekmenu
+  artifact: editable_figma_mockup_and_clickable_prototype
+  objective: >-
+    Help two people choose three vegetarian or vegan dishes for the week,
+    reuse ingredients across dishes and transfer one consolidated grocery list
+    to Apple Notes with minimal effort.
+  product_type: single_page_mobile_first_web_app
+  locale: nl-BE
+  primary_device: iPhone
+  secondary_device: desktop_browser
+  design_principles:
+    - Make choosing a dish the primary interaction.
+    - Show two comparable alternatives for each of three meal slots.
+    - Make useful ingredient overlap visible without exposing algorithmic complexity.
+    - Keep the selection, recipe details and grocery export in one continuous flow.
+    - Prefer progressive disclosure over dense cards and explanatory text.
+    - Use familiar, accessible web controls rather than custom interaction patterns.
+  non_goals:
+    - calendar_or_fixed_weekday_assignment
+    - breakfast_or_lunch_planning
+    - pantry_or_freezer_inventory_management
+    - price_comparison_or_budget_dashboard
+    - nutrition_dashboard
+    - accounts_and_onboarding
+    - dedicated_recipe_library_management_screen
+    - AI_chat_interface
+
+user_context:
+  household_size: 2
+  default_recipe_servings: 4 # Proposed default, two dinners for two people.
+  diet: [vegetarian, vegan]
+  cooking_skill: beginner
+  preferred_methods: [one_pot, wok, traybake, oven, airfryer]
+  preferred_cuisines: [Italian, Thai, Japanese, Mediterranean, Belgian, Middle Eastern, Mexican, Chinese, Indian]
+  preferred_proteins: [chickpeas, cheese, beans, vegetarian_meat_substitutes, eggs, lentils]
+  preferred_bases: [pasta, noodles, sweet_potatoes, gnocchi, couscous, wraps, rice]
+  spice_preference: spicy
+  recipe_variety: balance_familiar_and_new
+  primary_retailer: Colruyt
+  secondary_retailer: Albert Heijn
+  interpretation: >-
+    Use this context to curate example dishes. Do not turn these preferences into
+    additional screens, configuration forms or lifestyle-management modules.
+
+visual_direction:
+  concept: understated_contemporary_cookbook
+  theme: light
+  reference_system: shadcn_ui_inspired
+  description: >-
+    A calm, compact utility with editorial food photography, warm neutral
+    surfaces, restrained green accents and strong typographic hierarchy.
+    Avoid dashboard aesthetics, gradients, excessive badges and decorative chrome.
+  tokens:
+    color:
+      page: '#FAFAF8'
+      surface: '#FFFFFF'
+      surface_muted: '#F3F4EF'
+      text_primary: '#202820'
+      text_secondary: '#536052'
+      border: '#DDE2D9'
+      accent: '#356445'
+      accent_hover: '#294F36'
+      accent_soft: '#E8F0E7'
+      on_accent: '#FFFFFF'
+      warning: '#9B431F'
+      focus: '#356445'
+    typography:
+      family: Inter
+      page_heading: {size: 28, weight: 650, line_height: 34}
+      section_heading: {size: 20, weight: 600, line_height: 26}
+      card_title: {size: 16, weight: 600, line_height: 21}
+      body: {size: 14, weight: 400, line_height: 20}
+      metadata: {size: 12, weight: 500, line_height: 16}
+      button: {size: 14, weight: 600, line_height: 20}
+    spacing: [4, 8, 12, 16, 20, 24, 32, 40, 48]
+    radius: {card: 12, button: 8, image: 10, sheet: 20}
+    elevation: minimal
+    icons: Lucide
+    photography:
+      style: natural_light_realistic_food_photography
+      framing: finished_dish_close_up
+      aspect_ratio: '4:3'
+      treatment: consistent_color_temperature_and_crop
+      source_policy: use licensed assets or clearly labelled placeholder images
+      exclude: [text_overlays, watermarks, unrelated_dishes]
+  accessibility:
+    target: WCAG_2_2_AA
+    minimum_touch_target: 44
+    minimum_body_font_size: 14
+    selected_state: border_and_check_icon_and_text_not_color_alone
+    keyboard: visible_focus_and_logical_tab_order
+    contrast: verify_text_and_interactive_state_contrast
+    motion: subtle_150_to_200ms_with_reduced_motion_alternative
+
+responsive_layout:
+  mobile:
+    reference_frame: {width: 390, height: 844}
+    minimum_supported_width: 320
+    page_padding: 16
+    card_columns: 2
+    card_gap: 12
+    card_width_at_reference: 173
+    sections: [header, meal_1, meal_2, meal_3, grocery_summary]
+    scrolling: vertical
+    bottom_action: sticky_above_safe_area
+    narrow_width_rule: >-
+      Keep the alternatives side by side. Let names wrap, reduce padding if
+      necessary and hide secondary ingredient previews before reducing text size.
+    detail_overlay: full_height_sheet_with_close_button
+    grocery_overlay: full_height_sheet_with_close_button
+  desktop:
+    reference_frame: {width: 1440, height: 1000}
+    content_max_width: 1120
+    page_padding: 32
+    layout: two_column
+    column_gap: 32
+    planner_column: flexible
+    grocery_column_width: 320
+    grocery_column: sticky_sidebar
+    card_columns_per_slot: 2
+    detail_overlay: centered_dialog
+  breakpoint_policy: >-
+    Below 1024 px use the single-column planner with grocery review in a sheet.
+    At 1024 px and above use the planner and grocery sidebar together.
+    Use Auto Layout with fill-container widths, not fixed pixel coordinates.
+
+information_architecture:
+  main_screen:
+    header:
+      title: Weekmenu
+      subtitle: '3 gerechten · 2 personen'
+      secondary_action: {label: Nieuwe suggesties, icon: refresh-cw}
+      progress: '0 van 3 gekozen'
+      exclude: [sidebar, tab_bar, account_avatar, date_picker, week_calendar]
+    meal_slots:
+      count: 3
+      labels: [Maaltijd 1, Maaltijd 2, Maaltijd 3]
+      candidates_per_slot: 2
+      slot_header:
+        left: meal_slot_label
+        right_unselected: {label: Andere, icon: refresh-cw}
+        right_selected: {label: Gekozen, icon: check}
+      rule: No slot represents a fixed weekday.
+    grocery_summary:
+      title: Boodschappenlijst
+      empty_copy: Kies drie gerechten om je boodschappenlijst samen te stellen.
+      partial_copy: Je lijst groeit mee met je keuzes.
+      completed_copy: Alle ingrediënten voor je drie gerechten.
+      mobile_primary_action: Bekijk boodschappenlijst
+      desktop_primary_action: Deel boodschappenlijst
+      completion_requirement: all_three_slots_selected
+  overlays:
+    recipe_details:
+      purpose: Inspect a recipe without accidentally selecting it.
+      order: [close, hero_image, title, metadata, servings, shared_ingredients, ingredients, instructions, original_source, select_action]
+      primary_action: Kies dit gerecht
+      selected_action: Gerecht gekozen
+      labels:
+        servings: Porties
+        ingredients: Ingrediënten
+        instructions: Bereiding
+        shared_ingredients: 'Ook in je andere gerechten'
+        source: Bekijk origineel recept
+      servings_control: {default: 4, minimum: 2, maximum: 8, step: 2}
+      scroll: independently_scrollable
+      rule: >-
+        Changing servings updates the ingredient quantities for this candidate.
+        Closing without selection must not change the active weekly choices.
+    grocery_review:
+      title: Boodschappenlijst
+      subtitle: '3 gerechten · Colruyt'
+      order: [close, heading, selected_meal_summary, grouped_ingredients, share_action, copy_action]
+      primary_action: Deel boodschappenlijst
+      secondary_action: Kopieer lijst
+      row_behavior: mark_as_already_available
+      already_available_label: In huis
+      share_hint: 'Kies Notities in het deelmenu van je iPhone.'
+      copy_confirmation: Boodschappenlijst gekopieerd
+      empty_after_exclusions_copy: Alle ingrediënten zijn al in huis.
+      rule: Excluded items stay visible and reversible; omit them from export.
+
+components:
+  recipe_card:
+    layout: vertical
+    anatomy:
+      - image_with_selection_control
+      - dish_title_max_two_lines_when_possible
+      - concise_metadata_row
+      - shared_ingredient_indicator_when_relevant
+      - separate_details_link
+    metadata:
+      - cooking_method
+      - total_time_minutes
+      - dietary_type
+    example_metadata: 'Oven · 30 min'
+    diet_labels: [Vegetarisch, Vegan]
+    selection_action: Kies
+    details_action: Bekijk recept
+    variants: [default, hover, focus, selected, matched, selected_matched, loading]
+    selected_treatment:
+      border: '2px accent'
+      indicator: filled_check_circle
+      label: Gekozen
+      preserve_card_dimensions: true
+    match_treatment:
+      copy_examples: ['2 gedeelde ingrediënten', 'Ook met spinazie en courgette']
+      color: accent
+      rule: Only display genuine matches against other selected slots.
+    interaction: >-
+      Selection and opening recipe details are separate controls. Do not nest
+      an interactive button inside an interactive card. A selected card remains
+      in its slot until explicitly replaced or deselected.
+  slot_header:
+    variants: [unselected, selected, refreshing]
+    controls: [slot_title, status_or_refresh_action]
+  progress_indicator:
+    type: text_with_optional_thin_progress_bar
+    states: ['0 van 3 gekozen', '1 van 3 gekozen', '2 van 3 gekozen', '3 van 3 gekozen']
+  grocery_item:
+    anatomy: [availability_toggle, ingredient_name, aggregated_quantity]
+    quantity_alignment: trailing
+    variants: [needed, already_available, unknown_quantity]
+    unknown_quantity_text: Naar smaak
+  grocery_group:
+    labels: [Groenten en fruit, Koeling, Droge voeding, Kruiden en sauzen, Overig]
+    rule: Hide empty groups.
+  buttons:
+    variants: [primary, secondary, ghost, icon, disabled, loading]
+    primary: reserved_for_next_main_action
+  feedback:
+    patterns: [inline_error, inline_status, toast, skeleton, confirmation_dialog]
+    rule: Do not use a modal for routine successful selections.
+
+interaction_model:
+  initial:
+    state: no_selection
+    visible: six_distinct_recipe_candidates
+    grocery_list: empty
+    export_enabled: false
+  select_recipe:
+    - Store exactly one selected recipe for that slot.
+    - Keep the chosen recipe visible and mark it as selected.
+    - Re-rank candidates in other unselected slots using shared ingredients.
+    - Never replace a selected recipe in another slot.
+    - Prevent duplicate recipe candidates and duplicate selected dishes.
+    - Update progress and provisional grocery quantities.
+    - Preserve scroll position and keyboard focus.
+  replace_or_deselect_recipe:
+    - An explicit selection of the alternative replaces the current recipe.
+    - Selecting the current selection control again removes that selection.
+    - Recalculate matches and grocery quantities from the current selections.
+    - Preserve the other selected slots.
+  refresh_slot:
+    - Replace only the two candidates in the requested unselected slot.
+    - Preserve all selections and remaining slots unless ranking must resolve duplicates.
+    - Avoid immediately repeating dismissed candidates when alternatives exist.
+  refresh_week:
+    - With no selections, replace all six candidates immediately.
+    - With selections, confirm before clearing all three slots.
+    - Confirmation copy: 'Nieuwe suggesties? Je huidige keuzes gaan verloren.'
+    - Actions: [Annuleren, Vernieuwen]
+  recommendation_explanation:
+    user_facing: gedeelde_ingredienten
+    prioritize: perishable_ingredients_and_useful_package_reuse
+    de_emphasize: [salt, pepper, water, cooking_oil]
+    rule: No algorithm scores, percentages or AI labels in the UI.
+  review_groceries:
+    - Combine ingredients from the current selected recipes using their selected servings.
+    - Merge canonical ingredient names and compatible units only.
+    - Do not silently convert incompatible units or invent package sizes.
+    - Preserve recipe-specific exclusions until the ingredient leaves the list.
+    - Enable final review and export only once all three recipes are chosen.
+  export:
+    primary: native_web_share_sheet_when_supported
+    native_target: Apple Notes via user selection
+    fallback: copy_plain_text_to_clipboard
+    optional_future_variant: configured_apple_shortcut
+    text_format:
+      heading: Boodschappenlijst
+      group_headings: true
+      one_ingredient_per_line: true
+      quantities: true
+      omit_already_available: true
+    prototype_boundary: >-
+      Represent the iOS share sheet and Notes result as separate illustrative
+      frames. Figma cannot invoke the actual operating-system share sheet,
+      create a note or guarantee native Notes checkboxes. Do not claim direct
+      Notes writing or automatic checklist conversion.
+    cancellation: Return to grocery review without clearing the list.
+    unavailable: Offer copy fallback without claiming the list has been shared.
+  persistence_note: >-
+    Production should retain the current choices and grocery exclusions across
+    reloads. In Figma simulate this through consistent linked states only.
+
+mock_data:
+  disclaimer: Illustrative recipe concepts and ingredient quantities, not verified published recipes.
+  servings_per_recipe: 4
+  recipes:
+    - id: gnocchi
+      title: Mediterrane gnocchi
+      method: Oven
+      time_minutes: 30
+      diet: Vegetarisch
+      image: roasted_gnocchi_cherry_tomatoes_courgette_feta
+      ingredients: {'gnocchi': '500 g', 'kerstomaten': '250 g', 'courgette': '1 stuk', 'feta': '200 g', 'spinazie': '150 g', 'olijfolie': '2 el'}
+    - id: curry
+      title: Thaise kikkererwtencurry
+      method: Wok
+      time_minutes: 30
+      diet: Vegan
+      image: red_coconut_curry_chickpeas_peppers
+      ingredients: {'kikkererwten': '480 g uitgelekt', 'paprika': '2 stuks', 'kokosmelk': '400 ml', 'rijst': '300 g', 'vegan rode currypasta': '2 el'}
+    - id: dhal
+      title: Indiase kokosdahl
+      method: Eén pot
+      time_minutes: 35
+      diet: Vegan
+      image: red_lentil_spinach_coconut_dahl
+      ingredients: {'rode linzen': '300 g', 'kokosmelk': '400 ml', 'spinazie': '150 g', 'rijst': '300 g', 'garam masala': '2 tl'}
+    - id: noodles
+      title: Pittige miso-noedels
+      method: Wok
+      time_minutes: 25
+      diet: Vegan
+      image: miso_noodles_mushrooms_edamame
+      ingredients: {'noedels': '400 g', 'champignons': '250 g', 'edamame': '250 g', 'misopasta': '2 el', 'sojasaus': '2 el'}
+    - id: chilli
+      title: Zoeteaardappelchili
+      method: Eén pot
+      time_minutes: 35
+      diet: Vegan
+      image: black_bean_sweet_potato_chilli
+      ingredients: {'zoete aardappel': '600 g', 'zwarte bonen': '480 g uitgelekt', 'tomatenblokjes': '400 g', 'paprika': '2 stuks', 'chipotle': '2 tl'}
+    - id: stoemp
+      title: Vegetarische wortelstoemp
+      method: Eén pot
+      time_minutes: 35
+      diet: Vegetarisch
+      image: carrot_potato_mash_vegetarian_sausages
+      ingredients: {'aardappelen': '800 g', 'wortelen': '500 g', 'vegetarische worstjes': '4 stuks', 'boter': '30 g'}
+    - id: harissa
+      title: Harissa-kikkererwtentraybake
+      method: Oven
+      time_minutes: 35
+      diet: Vegetarisch
+      image: harissa_roasted_chickpeas_courgette_feta
+      ingredients: {'kikkererwten': '480 g uitgelekt', 'courgette': '1 stuk', 'kerstomaten': '250 g', 'feta': '200 g', 'harissa': '2 el', 'olijfolie': '2 el'}
+    - id: couscous
+      title: Pittige groentecouscous
+      method: Eén pot
+      time_minutes: 25
+      diet: Vegetarisch
+      image: couscous_chickpeas_roasted_vegetables_feta
+      ingredients: {'couscous': '300 g', 'kikkererwten': '240 g uitgelekt', 'courgette': '1 stuk', 'feta': '100 g', 'harissa': '1 el'}
+  prototype_scenario:
+    initial_slots: [[gnocchi, curry], [dhal, noodles], [chilli, stoemp]]
+    after_selecting_gnocchi: [[gnocchi, curry], [harissa, dhal], [couscous, chilli]]
+    final_selection: [gnocchi, harissa, couscous]
+    expected_matches:
+      gnocchi_to_harissa: [courgette, kerstomaten, feta]
+      harissa_to_couscous: [kikkererwten, courgette, feta, harissa]
+    expected_grocery_totals:
+      Groenten en fruit: {'kerstomaten': '500 g', 'courgette': '3 stuks', 'spinazie': '150 g'}
+      Koeling: {'feta': '500 g', 'gnocchi': '500 g'}
+      Droge voeding: {'kikkererwten': '720 g uitgelekt', 'couscous': '300 g'}
+      Kruiden en sauzen: {'harissa': '3 el', 'olijfolie': '4 el'}
+    sample_recipe_detail:
+      recipe_id: gnocchi
+      instructions:
+        - Verwarm de oven voor op 200 °C.
+        - Meng de gnocchi, kerstomaten, gesneden courgette en olijfolie in een ovenschaal.
+        - Verkruimel de feta erover en bak ongeveer 20–25 minuten, tot de gnocchi gaar zijn.
+        - Meng de spinazie erdoor en laat kort slinken.
+      original_source: null
+      source_display_rule: Hide source link for invented fixture recipes.
+
+figma_deliverables:
+  pages:
+    - name: '01 — Design system'
+      contents: [color_variables, text_styles, spacing_tokens, component_variants, icon_examples]
+    - name: '02 — Mobile'
+      frames:
+        - {id: M01, name: 'Weekmenu — initial', state: no_selection}
+        - {id: M02, name: 'Weekmenu — one selected', state: recommendations_updated}
+        - {id: M03, name: 'Recept — detail', state: recipe_sheet_open}
+        - {id: M04, name: 'Weekmenu — complete', state: three_selected}
+        - {id: M05, name: 'Boodschappenlijst — review', state: grouped_list}
+        - {id: M06, name: 'Boodschappenlijst — in huis', state: ingredient_excluded}
+        - {id: M07, name: 'iOS — share', state: illustrative_native_share_sheet}
+        - {id: M08, name: 'Notities — result', state: illustrative_plain_text_note}
+        - {id: M09, name: 'Weekmenu — reset', state: confirmation_dialog}
+        - {id: M10, name: 'Boodschappenlijst — copy fallback', state: copied_to_clipboard}
+    - name: '03 — Desktop'
+      frames:
+        - {id: D01, name: 'Weekmenu — initial', state: no_selection}
+        - {id: D02, name: 'Weekmenu — complete', state: three_selected_with_grocery_sidebar}
+    - name: '04 — Edge states'
+      frames: [loading_candidates, no_more_candidates, refresh_error, share_unavailable, all_ingredients_available]
+  prototype:
+    start_frame: M01
+    primary_flow: [M01, M02, M03, M04, M05, M06, M07, M08]
+    secondary_flows:
+      - [M05, M10]
+      - [M04, M09, M01]
+    requirement: >-
+      Connect real tap targets, not entire frames. Include back and cancel paths.
+      Simulate the documented selection scenario with linked frames or variables.
+      Do not fake a working algorithm or native export beyond the scripted prototype.
+  authoring_rules:
+    - Use editable native Figma text, layers, Auto Layout, variables and component instances.
+    - Name layers and components consistently; avoid flattened screenshot-only mockups.
+    - Create reusable recipe card, meal slot, grocery row, sheet and button components.
+    - Maintain consistent recipe data and imagery across frames.
+    - Show the mobile viewport with realistic safe-area spacing; device chrome is optional.
+    - Keep developer annotations outside the visible product UI.
+    - Use Dutch Belgian interface copy; keep internal layer names in English.
+    - Do not introduce any screen or module outside this specification.
+
+acceptance_criteria:
+  - Mobile initial state clearly presents three slots with two cards side by side in each slot.
+  - Each slot can have exactly zero or one selected recipe.
+  - Selected dishes stay in place while unselected recommendations adapt.
+  - Shared ingredients are communicated in plain language and only when applicable.
+  - The grocery list accurately reflects the three selected recipes and selected portions.
+  - Grocery items can be excluded and restored without inventory tracking.
+  - The prototype demonstrates review, sharing, copying, cancellation and reset.
+  - Native Notes behaviour is identified as illustrative, not implemented.
+  - Mobile and desktop designs share the same design system and data.
+  - No clipped text, inaccessible tap targets or overlapping sticky controls at reference widths.
+  - The primary workflow remains selection, ingredient review and export.
+
+design_assumptions:
+  - Weekmenu is a provisional product name.
+  - Dutch Belgian UI and a light theme are proposed, not explicitly mandated.
+  - Four servings is a proposed editable recipe default; three slots do not imply six scheduled dinners.
+  - A warm green visual system and the specified breakpoints are design choices for this first draft.
+  - Colruyt is contextual information, not a connected retailer or product catalogue.
+  - All recipe data in the mockup is illustrative and must be replaced or validated for production.
+  - Figma is the design target; backend, recipe scraping and production implementation are out of scope.

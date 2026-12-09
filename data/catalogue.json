@@ -1,0 +1,1004 @@
+{
+  "schema_version": 1,
+  "catalogue_version": "demo-2026-12-07",
+  "demo": true,
+  "recipes": [
+    {
+      "id": "gnocchi",
+      "revision": 1,
+      "title_nl": "Mediterrane gnocchi",
+      "diet": "vegetarian",
+      "cuisine": "italian",
+      "method": "oven",
+      "vessel_count": 1,
+      "difficulty": "easy",
+      "base_servings": 4,
+      "total_minutes": 30,
+      "active_minutes": null,
+      "protein_tags": [
+        "cheese"
+      ],
+      "base_tags": [
+        "gnocchi"
+      ],
+      "spice_level": "mild",
+      "reheatable": true,
+      "freezer_friendly": null,
+      "ingredients": [
+        {
+          "ingredient_id": "gnocchi",
+          "display_name_nl": "gnocchi",
+          "amount_kind": "exact",
+          "amount": {
+            "n": 500,
+            "d": 1
+          },
+          "amount_max": null,
+          "unit": "g",
+          "basis": "as_sold",
+          "required": true,
+          "package": null,
+          "preparation_note": null
+        },
+        {
+          "ingredient_id": "cherry_tomatoes",
+          "display_name_nl": "kerstomaten",
+          "amount_kind": "exact",
+          "amount": {
+            "n": 250,
+            "d": 1
+          },
+          "amount_max": null,
+          "unit": "g",
+          "basis": "as_sold",
+          "required": true,
+          "package": null,
+          "preparation_note": null
+        },
+        {
+          "ingredient_id": "courgette",
+          "display_name_nl": "courgette",
+          "amount_kind": "exact",
+          "amount": {
+            "n": 1,
+            "d": 1
+          },
+          "amount_max": null,
+          "unit": "piece",
+          "basis": "as_sold",
+          "required": true,
+          "package": null,
+          "preparation_note": null
+        },
+        {
+          "ingredient_id": "feta",
+          "display_name_nl": "feta",
+          "amount_kind": "exact",
+          "amount": {
+            "n": 200,
+            "d": 1
+          },
+          "amount_max": null,
+          "unit": "g",
+          "basis": "as_sold",
+          "required": true,
+          "package": null,
+          "preparation_note": null
+        },
+        {
+          "ingredient_id": "spinach",
+          "display_name_nl": "spinazie",
+          "amount_kind": "exact",
+          "amount": {
+            "n": 150,
+            "d": 1
+          },
+          "amount_max": null,
+          "unit": "g",
+          "basis": "as_sold",
+          "required": true,
+          "package": null,
+          "preparation_note": null
+        },
+        {
+          "ingredient_id": "olive_oil",
+          "display_name_nl": "olijfolie",
+          "amount_kind": "exact",
+          "amount": {
+            "n": 2,
+            "d": 1
+          },
+          "amount_max": null,
+          "unit": "tbsp",
+          "basis": "as_sold",
+          "required": true,
+          "package": null,
+          "preparation_note": null
+        }
+      ],
+      "instructions_nl": [
+        "Verwarm de oven voor op 200 °C.",
+        "Meng de gnocchi, kerstomaten, gesneden courgette en olijfolie in een ovenschaal.",
+        "Verkruimel de feta erover en bak ongeveer 20–25 minuten, tot de gnocchi gaar zijn.",
+        "Meng de spinazie erdoor en laat kort slinken."
+      ],
+      "instruction_mode": "inline",
+      "image": {
+        "local_path": null,
+        "alt_nl": "Geroosterde gnocchi met kerstomaten, courgette en feta",
+        "licence": "Eigen illustratie (placeholder)",
+        "attribution": null
+      },
+      "provenance": {
+        "source_type": "owned",
+        "source_url": null,
+        "author": null,
+        "retrieved_at": null,
+        "rights_status": "approved",
+        "rights_evidence": "Synthetische demo-fixture uit meal_planner_figma_ui.yaml; geen gepubliceerd recept.",
+        "reviewed_at": "2026-12-07",
+        "reviewed_by": "prototype"
+      }
+    },
+    {
+      "id": "curry",
+      "revision": 1,
+      "title_nl": "Thaise kikkererwten­curry",
+      "diet": "vegan",
+      "cuisine": "thai",
+      "method": "wok",
+      "vessel_count": 2,
+      "difficulty": "easy",
+      "base_servings": 4,
+      "total_minutes": 30,
+      "active_minutes": null,
+      "protein_tags": [
+        "chickpeas"
+      ],
+      "base_tags": [
+        "rice"
+      ],
+      "spice_level": "spicy",
+      "reheatable": true,
+      "freezer_friendly": null,
+      "ingredients": [
+        {
+          "ingredient_id": "chickpeas_canned",
+          "display_name_nl": "kikkererwten",
+          "amount_kind": "exact",
+          "amount": {
+            "n": 480,
+            "d": 1
+          },
+          "amount_max": null,
+          "unit": "g",
+          "basis": "drained",
+          "required": true,
+          "package": null,
+          "preparation_note": null
+        },
+        {
+          "ingredient_id": "bell_pepper",
+          "display_name_nl": "paprika",
+          "amount_kind": "exact",
+          "amount": {
+            "n": 2,
+            "d": 1
+          },
+          "amount_max": null,
+          "unit": "piece",
+          "basis": "as_sold",
+          "required": true,
+          "package": null,
+          "preparation_note": null
+        },
+        {
+          "ingredient_id": "coconut_milk",
+          "display_name_nl": "kokosmelk",
+          "amount_kind": "exact",
+          "amount": {
+            "n": 400,
+            "d": 1
+          },
+          "amount_max": null,
+          "unit": "ml",
+          "basis": "as_sold",
+          "required": true,
+          "package": null,
+          "preparation_note": null
+        },
+        {
+          "ingredient_id": "rice",
+          "display_name_nl": "rijst",
+          "amount_kind": "exact",
+          "amount": {
+            "n": 300,
+            "d": 1
+          },
+          "amount_max": null,
+          "unit": "g",
+          "basis": "as_sold",
+          "required": true,
+          "package": null,
+          "preparation_note": null
+        },
+        {
+          "ingredient_id": "red_curry_paste_vegan",
+          "display_name_nl": "vegan rode currypasta",
+          "amount_kind": "exact",
+          "amount": {
+            "n": 2,
+            "d": 1
+          },
+          "amount_max": null,
+          "unit": "tbsp",
+          "basis": "as_sold",
+          "required": true,
+          "package": null,
+          "preparation_note": null
+        }
+      ],
+      "instructions_nl": [
+        "Kook de rijst volgens de verpakking.",
+        "Bak de currypasta kort in de wok en voeg de paprika in reepjes toe.",
+        "Giet de kokosmelk erbij, voeg de kikkererwten toe en laat 10 minuten pruttelen.",
+        "Serveer de curry met de rijst."
+      ],
+      "instruction_mode": "inline",
+      "image": {
+        "local_path": null,
+        "alt_nl": "Rode kokoscurry met kikkererwten en paprika",
+        "licence": "Eigen illustratie (placeholder)",
+        "attribution": null
+      },
+      "provenance": {
+        "source_type": "owned",
+        "source_url": null,
+        "author": null,
+        "retrieved_at": null,
+        "rights_status": "approved",
+        "rights_evidence": "Synthetische demo-fixture uit meal_planner_figma_ui.yaml; geen gepubliceerd recept.",
+        "reviewed_at": "2026-12-07",
+        "reviewed_by": "prototype"
+      }
+    },
+    {
+      "id": "dhal",
+      "revision": 1,
+      "title_nl": "Indiase kokosdahl",
+      "diet": "vegan",
+      "cuisine": "indian",
+      "method": "one_pot",
+      "vessel_count": 2,
+      "difficulty": "easy",
+      "base_servings": 4,
+      "total_minutes": 35,
+      "active_minutes": null,
+      "protein_tags": [
+        "lentils"
+      ],
+      "base_tags": [
+        "rice"
+      ],
+      "spice_level": "moderate",
+      "reheatable": true,
+      "freezer_friendly": null,
+      "ingredients": [
+        {
+          "ingredient_id": "red_lentils",
+          "display_name_nl": "rode linzen",
+          "amount_kind": "exact",
+          "amount": {
+            "n": 300,
+            "d": 1
+          },
+          "amount_max": null,
+          "unit": "g",
+          "basis": "as_sold",
+          "required": true,
+          "package": null,
+          "preparation_note": null
+        },
+        {
+          "ingredient_id": "coconut_milk",
+          "display_name_nl": "kokosmelk",
+          "amount_kind": "exact",
+          "amount": {
+            "n": 400,
+            "d": 1
+          },
+          "amount_max": null,
+          "unit": "ml",
+          "basis": "as_sold",
+          "required": true,
+          "package": null,
+          "preparation_note": null
+        },
+        {
+          "ingredient_id": "spinach",
+          "display_name_nl": "spinazie",
+          "amount_kind": "exact",
+          "amount": {
+            "n": 150,
+            "d": 1
+          },
+          "amount_max": null,
+          "unit": "g",
+          "basis": "as_sold",
+          "required": true,
+          "package": null,
+          "preparation_note": null
+        },
+        {
+          "ingredient_id": "rice",
+          "display_name_nl": "rijst",
+          "amount_kind": "exact",
+          "amount": {
+            "n": 300,
+            "d": 1
+          },
+          "amount_max": null,
+          "unit": "g",
+          "basis": "as_sold",
+          "required": true,
+          "package": null,
+          "preparation_note": null
+        },
+        {
+          "ingredient_id": "garam_masala",
+          "display_name_nl": "garam masala",
+          "amount_kind": "exact",
+          "amount": {
+            "n": 2,
+            "d": 1
+          },
+          "amount_max": null,
+          "unit": "tsp",
+          "basis": "as_sold",
+          "required": true,
+          "package": null,
+          "preparation_note": null
+        }
+      ],
+      "instructions_nl": [
+        "Kook de rijst volgens de verpakking.",
+        "Rooster de garam masala kort in een pot.",
+        "Voeg de linzen, kokosmelk en 500 ml water toe en kook 20 minuten zacht.",
+        "Roer de spinazie erdoor tot ze slinkt."
+      ],
+      "instruction_mode": "inline",
+      "image": {
+        "local_path": null,
+        "alt_nl": "Rode linzendahl met spinazie en kokos",
+        "licence": "Eigen illustratie (placeholder)",
+        "attribution": null
+      },
+      "provenance": {
+        "source_type": "owned",
+        "source_url": null,
+        "author": null,
+        "retrieved_at": null,
+        "rights_status": "approved",
+        "rights_evidence": "Synthetische demo-fixture uit meal_planner_figma_ui.yaml; geen gepubliceerd recept.",
+        "reviewed_at": "2026-12-07",
+        "reviewed_by": "prototype"
+      }
+    },
+    {
+      "id": "noodles",
+      "revision": 1,
+      "title_nl": "Pittige miso-noedels",
+      "diet": "vegan",
+      "cuisine": "japanese",
+      "method": "wok",
+      "vessel_count": 1,
+      "difficulty": "easy",
+      "base_servings": 4,
+      "total_minutes": 25,
+      "active_minutes": null,
+      "protein_tags": [],
+      "base_tags": [
+        "noodles"
+      ],
+      "spice_level": "spicy",
+      "reheatable": true,
+      "freezer_friendly": null,
+      "ingredients": [
+        {
+          "ingredient_id": "noodles",
+          "display_name_nl": "noedels",
+          "amount_kind": "exact",
+          "amount": {
+            "n": 400,
+            "d": 1
+          },
+          "amount_max": null,
+          "unit": "g",
+          "basis": "as_sold",
+          "required": true,
+          "package": null,
+          "preparation_note": null
+        },
+        {
+          "ingredient_id": "mushrooms",
+          "display_name_nl": "champignons",
+          "amount_kind": "exact",
+          "amount": {
+            "n": 250,
+            "d": 1
+          },
+          "amount_max": null,
+          "unit": "g",
+          "basis": "as_sold",
+          "required": true,
+          "package": null,
+          "preparation_note": null
+        },
+        {
+          "ingredient_id": "edamame",
+          "display_name_nl": "edamame",
+          "amount_kind": "exact",
+          "amount": {
+            "n": 250,
+            "d": 1
+          },
+          "amount_max": null,
+          "unit": "g",
+          "basis": "as_sold",
+          "required": true,
+          "package": null,
+          "preparation_note": null
+        },
+        {
+          "ingredient_id": "miso_paste",
+          "display_name_nl": "misopasta",
+          "amount_kind": "exact",
+          "amount": {
+            "n": 2,
+            "d": 1
+          },
+          "amount_max": null,
+          "unit": "tbsp",
+          "basis": "as_sold",
+          "required": true,
+          "package": null,
+          "preparation_note": null
+        },
+        {
+          "ingredient_id": "soy_sauce",
+          "display_name_nl": "sojasaus",
+          "amount_kind": "exact",
+          "amount": {
+            "n": 2,
+            "d": 1
+          },
+          "amount_max": null,
+          "unit": "tbsp",
+          "basis": "as_sold",
+          "required": true,
+          "package": null,
+          "preparation_note": null
+        }
+      ],
+      "instructions_nl": [
+        "Kook de noedels en giet ze af.",
+        "Bak de champignons goudbruin in de wok.",
+        "Voeg edamame, misopasta, sojasaus en een scheut kookvocht toe.",
+        "Schep de noedels erdoor en serveer meteen."
+      ],
+      "instruction_mode": "inline",
+      "image": {
+        "local_path": null,
+        "alt_nl": "Miso-noedels met champignons en edamame",
+        "licence": "Eigen illustratie (placeholder)",
+        "attribution": null
+      },
+      "provenance": {
+        "source_type": "owned",
+        "source_url": null,
+        "author": null,
+        "retrieved_at": null,
+        "rights_status": "approved",
+        "rights_evidence": "Synthetische demo-fixture uit meal_planner_figma_ui.yaml; geen gepubliceerd recept.",
+        "reviewed_at": "2026-12-07",
+        "reviewed_by": "prototype"
+      }
+    },
+    {
+      "id": "chilli",
+      "revision": 1,
+      "title_nl": "Zoete­aardappel­chili",
+      "diet": "vegan",
+      "cuisine": "mexican",
+      "method": "one_pot",
+      "vessel_count": 1,
+      "difficulty": "easy",
+      "base_servings": 4,
+      "total_minutes": 35,
+      "active_minutes": null,
+      "protein_tags": [
+        "beans"
+      ],
+      "base_tags": [
+        "sweet_potatoes"
+      ],
+      "spice_level": "spicy",
+      "reheatable": true,
+      "freezer_friendly": null,
+      "ingredients": [
+        {
+          "ingredient_id": "sweet_potato",
+          "display_name_nl": "zoete aardappel",
+          "amount_kind": "exact",
+          "amount": {
+            "n": 600,
+            "d": 1
+          },
+          "amount_max": null,
+          "unit": "g",
+          "basis": "as_sold",
+          "required": true,
+          "package": null,
+          "preparation_note": null
+        },
+        {
+          "ingredient_id": "black_beans_canned",
+          "display_name_nl": "zwarte bonen",
+          "amount_kind": "exact",
+          "amount": {
+            "n": 480,
+            "d": 1
+          },
+          "amount_max": null,
+          "unit": "g",
+          "basis": "drained",
+          "required": true,
+          "package": null,
+          "preparation_note": null
+        },
+        {
+          "ingredient_id": "diced_tomatoes_canned",
+          "display_name_nl": "tomatenblokjes",
+          "amount_kind": "exact",
+          "amount": {
+            "n": 400,
+            "d": 1
+          },
+          "amount_max": null,
+          "unit": "g",
+          "basis": "as_sold",
+          "required": true,
+          "package": null,
+          "preparation_note": null
+        },
+        {
+          "ingredient_id": "bell_pepper",
+          "display_name_nl": "paprika",
+          "amount_kind": "exact",
+          "amount": {
+            "n": 2,
+            "d": 1
+          },
+          "amount_max": null,
+          "unit": "piece",
+          "basis": "as_sold",
+          "required": true,
+          "package": null,
+          "preparation_note": null
+        },
+        {
+          "ingredient_id": "chipotle",
+          "display_name_nl": "chipotle",
+          "amount_kind": "exact",
+          "amount": {
+            "n": 2,
+            "d": 1
+          },
+          "amount_max": null,
+          "unit": "tsp",
+          "basis": "as_sold",
+          "required": true,
+          "package": null,
+          "preparation_note": null
+        }
+      ],
+      "instructions_nl": [
+        "Snijd de zoete aardappel in blokjes en de paprika in stukjes.",
+        "Bak ze 5 minuten in een pot met de chipotle.",
+        "Voeg tomatenblokjes en zwarte bonen toe en laat 25 minuten zacht koken."
+      ],
+      "instruction_mode": "inline",
+      "image": {
+        "local_path": null,
+        "alt_nl": "Chili met zwarte bonen en zoete aardappel",
+        "licence": "Eigen illustratie (placeholder)",
+        "attribution": null
+      },
+      "provenance": {
+        "source_type": "owned",
+        "source_url": null,
+        "author": null,
+        "retrieved_at": null,
+        "rights_status": "approved",
+        "rights_evidence": "Synthetische demo-fixture uit meal_planner_figma_ui.yaml; geen gepubliceerd recept.",
+        "reviewed_at": "2026-12-07",
+        "reviewed_by": "prototype"
+      }
+    },
+    {
+      "id": "stoemp",
+      "revision": 1,
+      "title_nl": "Vegetarische wortel­stoemp",
+      "diet": "vegetarian",
+      "cuisine": "belgian",
+      "method": "one_pot",
+      "vessel_count": 1,
+      "difficulty": "easy",
+      "base_servings": 4,
+      "total_minutes": 35,
+      "active_minutes": null,
+      "protein_tags": [
+        "vegetarian_meat_substitutes"
+      ],
+      "base_tags": [],
+      "spice_level": "mild",
+      "reheatable": true,
+      "freezer_friendly": null,
+      "ingredients": [
+        {
+          "ingredient_id": "potatoes",
+          "display_name_nl": "aardappelen",
+          "amount_kind": "exact",
+          "amount": {
+            "n": 800,
+            "d": 1
+          },
+          "amount_max": null,
+          "unit": "g",
+          "basis": "as_sold",
+          "required": true,
+          "package": null,
+          "preparation_note": null
+        },
+        {
+          "ingredient_id": "carrots",
+          "display_name_nl": "wortelen",
+          "amount_kind": "exact",
+          "amount": {
+            "n": 500,
+            "d": 1
+          },
+          "amount_max": null,
+          "unit": "g",
+          "basis": "as_sold",
+          "required": true,
+          "package": null,
+          "preparation_note": null
+        },
+        {
+          "ingredient_id": "vegetarian_sausages",
+          "display_name_nl": "vegetarische worstjes",
+          "amount_kind": "exact",
+          "amount": {
+            "n": 4,
+            "d": 1
+          },
+          "amount_max": null,
+          "unit": "piece",
+          "basis": "as_sold",
+          "required": true,
+          "package": null,
+          "preparation_note": null
+        },
+        {
+          "ingredient_id": "butter",
+          "display_name_nl": "boter",
+          "amount_kind": "exact",
+          "amount": {
+            "n": 30,
+            "d": 1
+          },
+          "amount_max": null,
+          "unit": "g",
+          "basis": "as_sold",
+          "required": true,
+          "package": null,
+          "preparation_note": null
+        },
+        {
+          "ingredient_id": "black_pepper",
+          "display_name_nl": "zwarte peper",
+          "amount_kind": "to_taste",
+          "amount": null,
+          "amount_max": null,
+          "unit": "unknown",
+          "basis": "as_sold",
+          "required": true,
+          "package": null,
+          "preparation_note": null
+        }
+      ],
+      "instructions_nl": [
+        "Kook de aardappelen en wortelen in stukken gaar, ongeveer 20 minuten.",
+        "Bak intussen de vegetarische worstjes.",
+        "Giet de groenten af en stamp ze met de boter fijn.",
+        "Breng op smaak met peper."
+      ],
+      "instruction_mode": "inline",
+      "image": {
+        "local_path": null,
+        "alt_nl": "Wortelstoemp met vegetarische worstjes",
+        "licence": "Eigen illustratie (placeholder)",
+        "attribution": null
+      },
+      "provenance": {
+        "source_type": "owned",
+        "source_url": null,
+        "author": null,
+        "retrieved_at": null,
+        "rights_status": "approved",
+        "rights_evidence": "Synthetische demo-fixture uit meal_planner_figma_ui.yaml; geen gepubliceerd recept.",
+        "reviewed_at": "2026-12-07",
+        "reviewed_by": "prototype"
+      }
+    },
+    {
+      "id": "harissa",
+      "revision": 1,
+      "title_nl": "Harissa-kikkererwten­traybake",
+      "diet": "vegetarian",
+      "cuisine": "middle_eastern",
+      "method": "traybake",
+      "vessel_count": 1,
+      "difficulty": "easy",
+      "base_servings": 4,
+      "total_minutes": 35,
+      "active_minutes": null,
+      "protein_tags": [
+        "chickpeas",
+        "cheese"
+      ],
+      "base_tags": [],
+      "spice_level": "spicy",
+      "reheatable": true,
+      "freezer_friendly": null,
+      "ingredients": [
+        {
+          "ingredient_id": "chickpeas_canned",
+          "display_name_nl": "kikkererwten",
+          "amount_kind": "exact",
+          "amount": {
+            "n": 480,
+            "d": 1
+          },
+          "amount_max": null,
+          "unit": "g",
+          "basis": "drained",
+          "required": true,
+          "package": null,
+          "preparation_note": null
+        },
+        {
+          "ingredient_id": "courgette",
+          "display_name_nl": "courgette",
+          "amount_kind": "exact",
+          "amount": {
+            "n": 1,
+            "d": 1
+          },
+          "amount_max": null,
+          "unit": "piece",
+          "basis": "as_sold",
+          "required": true,
+          "package": null,
+          "preparation_note": null
+        },
+        {
+          "ingredient_id": "cherry_tomatoes",
+          "display_name_nl": "kerstomaten",
+          "amount_kind": "exact",
+          "amount": {
+            "n": 250,
+            "d": 1
+          },
+          "amount_max": null,
+          "unit": "g",
+          "basis": "as_sold",
+          "required": true,
+          "package": null,
+          "preparation_note": null
+        },
+        {
+          "ingredient_id": "feta",
+          "display_name_nl": "feta",
+          "amount_kind": "exact",
+          "amount": {
+            "n": 200,
+            "d": 1
+          },
+          "amount_max": null,
+          "unit": "g",
+          "basis": "as_sold",
+          "required": true,
+          "package": null,
+          "preparation_note": null
+        },
+        {
+          "ingredient_id": "harissa",
+          "display_name_nl": "harissa",
+          "amount_kind": "exact",
+          "amount": {
+            "n": 2,
+            "d": 1
+          },
+          "amount_max": null,
+          "unit": "tbsp",
+          "basis": "as_sold",
+          "required": true,
+          "package": null,
+          "preparation_note": null
+        },
+        {
+          "ingredient_id": "olive_oil",
+          "display_name_nl": "olijfolie",
+          "amount_kind": "exact",
+          "amount": {
+            "n": 2,
+            "d": 1
+          },
+          "amount_max": null,
+          "unit": "tbsp",
+          "basis": "as_sold",
+          "required": true,
+          "package": null,
+          "preparation_note": null
+        }
+      ],
+      "instructions_nl": [
+        "Verwarm de oven voor op 210 °C.",
+        "Meng kikkererwten, courgette, kerstomaten, harissa en olijfolie op een bakplaat.",
+        "Leg de feta in het midden en rooster 25 minuten."
+      ],
+      "instruction_mode": "inline",
+      "image": {
+        "local_path": null,
+        "alt_nl": "Geroosterde harissa-kikkererwten met courgette en feta",
+        "licence": "Eigen illustratie (placeholder)",
+        "attribution": null
+      },
+      "provenance": {
+        "source_type": "owned",
+        "source_url": null,
+        "author": null,
+        "retrieved_at": null,
+        "rights_status": "approved",
+        "rights_evidence": "Synthetische demo-fixture uit meal_planner_figma_ui.yaml; geen gepubliceerd recept.",
+        "reviewed_at": "2026-12-07",
+        "reviewed_by": "prototype"
+      }
+    },
+    {
+      "id": "couscous",
+      "revision": 1,
+      "title_nl": "Pittige groente­couscous",
+      "diet": "vegetarian",
+      "cuisine": "middle_eastern",
+      "method": "one_pot",
+      "vessel_count": 1,
+      "difficulty": "easy",
+      "base_servings": 4,
+      "total_minutes": 25,
+      "active_minutes": null,
+      "protein_tags": [
+        "chickpeas",
+        "cheese"
+      ],
+      "base_tags": [
+        "couscous"
+      ],
+      "spice_level": "spicy",
+      "reheatable": true,
+      "freezer_friendly": null,
+      "ingredients": [
+        {
+          "ingredient_id": "couscous",
+          "display_name_nl": "couscous",
+          "amount_kind": "exact",
+          "amount": {
+            "n": 300,
+            "d": 1
+          },
+          "amount_max": null,
+          "unit": "g",
+          "basis": "as_sold",
+          "required": true,
+          "package": null,
+          "preparation_note": null
+        },
+        {
+          "ingredient_id": "chickpeas_canned",
+          "display_name_nl": "kikkererwten",
+          "amount_kind": "exact",
+          "amount": {
+            "n": 240,
+            "d": 1
+          },
+          "amount_max": null,
+          "unit": "g",
+          "basis": "drained",
+          "required": true,
+          "package": null,
+          "preparation_note": null
+        },
+        {
+          "ingredient_id": "courgette",
+          "display_name_nl": "courgette",
+          "amount_kind": "exact",
+          "amount": {
+            "n": 1,
+            "d": 1
+          },
+          "amount_max": null,
+          "unit": "piece",
+          "basis": "as_sold",
+          "required": true,
+          "package": null,
+          "preparation_note": null
+        },
+        {
+          "ingredient_id": "feta",
+          "display_name_nl": "feta",
+          "amount_kind": "exact",
+          "amount": {
+            "n": 100,
+            "d": 1
+          },
+          "amount_max": null,
+          "unit": "g",
+          "basis": "as_sold",
+          "required": true,
+          "package": null,
+          "preparation_note": null
+        },
+        {
+          "ingredient_id": "harissa",
+          "display_name_nl": "harissa",
+          "amount_kind": "exact",
+          "amount": {
+            "n": 1,
+            "d": 1
+          },
+          "amount_max": null,
+          "unit": "tbsp",
+          "basis": "as_sold",
+          "required": true,
+          "package": null,
+          "preparation_note": null
+        }
+      ],
+      "instructions_nl": [
+        "Bak de courgette in blokjes 5 minuten in een pot met de harissa.",
+        "Voeg de kikkererwten en 330 ml kokend water toe.",
+        "Roer de couscous erdoor, dek af en laat 5 minuten wellen.",
+        "Maak los met een vork en verkruimel de feta erover."
+      ],
+      "instruction_mode": "inline",
+      "image": {
+        "local_path": null,
+        "alt_nl": "Couscous met kikkererwten, courgette en feta",
+        "licence": "Eigen illustratie (placeholder)",
+        "attribution": null
+      },
+      "provenance": {
+        "source_type": "owned",
+        "source_url": null,
+        "author": null,
+        "retrieved_at": null,
+        "rights_status": "approved",
+        "rights_evidence": "Synthetische demo-fixture uit meal_planner_figma_ui.yaml; geen gepubliceerd recept.",
+        "reviewed_at": "2026-12-07",
+        "reviewed_by": "prototype"
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+import type { Recipe, TaxonomyEntry } from '../domain/types';
+import { useState } from 'react';
+
+// Neutral local placeholder (engine: image_asset.fallback). No remote images, no photo rights needed.
+const SPOTS = [
+  { x: 128, y: 74, r: 20 },
+  { x: 98, y: 96, r: 17 },
+  { x: 156, y: 100, r: 16 },
+  { x: 112, y: 62, r: 12 },
+  { x: 144, y: 60, r: 11 },
+  { x: 130, y: 112, r: 12 },
+];
+
+export function DishArt({ recipe, taxonomy }: { recipe: Recipe; taxonomy: Map<string, TaxonomyEntry> }) {
+  const [failedPath, setFailedPath] = useState<string | null>(null);
+  const path = recipe.image?.local_path;
+  if (path && path !== failedPath && /^recipe-images\/[a-f0-9]{64}\.(jpg|png|webp)$/.test(path)) {
+    return <img className="dish-art" src={`${import.meta.env.BASE_URL}${path}`} alt={recipe.image?.alt_nl ?? ''} onError={() => setFailedPath(path)} />;
+  }
+  const colors = recipe.ingredients.map((l) => taxonomy.get(l.ingredient_id)?.color).filter((c): c is string => !!c);
+  return (
+    <svg className="dish-art" viewBox="0 0 256 192" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <rect width="256" height="192" fill="var(--surface-mid)" />
+      <ellipse cx="128" cy="96" rx="86" ry="70" fill="var(--surface)" stroke="var(--border)" strokeWidth="2" />
+      <ellipse cx="128" cy="90" rx="62" ry="48" fill="var(--surface-low)" />
+      {SPOTS.slice(0, colors.length).map((s, i) => (
+        <circle key={i} cx={s.x} cy={s.y} r={s.r} fill={colors[i]} stroke="rgb(25 28 26 / 0.12)" strokeWidth="1.5" />
+      ))}
+    </svg>
+  );
+}

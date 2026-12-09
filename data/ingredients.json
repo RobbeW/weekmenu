@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "ingredients": [
+    {
+      "id": "gnocchi",
+      "name_nl": "gnocchi",
+      "group": "chilled",
+      "match_weight": 2,
+      "color": "#E9C98A"
+    },
+    {
+      "id": "cherry_tomatoes",
+      "name_nl": "kerstomaten",
+      "group": "produce",
+      "match_weight": 3,
+      "color": "#D2463C"
+    },
+    {
+      "id": "courgette",
+      "name_nl": "courgette",
+      "group": "produce",
+      "match_weight": 3,
+      "color": "#5E8C3A"
+    },
+    {
+      "id": "feta",
+      "name_nl": "feta",
+      "group": "chilled",
+      "match_weight": 2,
+      "color": "#F4F1E8"
+    },
+    {
+      "id": "spinach",
+      "name_nl": "spinazie",
+      "group": "produce",
+      "match_weight": 3,
+      "color": "#2F6B2F"
+    },
+    {
+      "id": "olive_oil",
+      "name_nl": "olijfolie",
+      "group": "spices_sauces",
+      "match_weight": 0,
+      "color": "#C9B24A"
+    },
+    {
+      "id": "chickpeas_canned",
+      "name_nl": "kikkererwten",
+      "group": "dry",
+      "match_weight": 1,
+      "color": "#D9B26A"
+    },
+    {
+      "id": "bell_pepper",
+      "name_nl": "paprika",
+      "group": "produce",
+      "match_weight": 3,
+      "color": "#E0522F"
+    },
+    {
+      "id": "coconut_milk",
+      "name_nl": "kokosmelk",
+      "group": "dry",
+      "match_weight": 1,
+      "color": "#F2EEE4"
+    },
+    {
+      "id": "rice",
+      "name_nl": "rijst",
+      "group": "dry",
+      "match_weight": 1,
+      "color": "#F7F4EC"
+    },
+    {
+      "id": "red_curry_paste_vegan",
+      "name_nl": "vegan rode currypasta",
+      "group": "spices_sauces",
+      "match_weight": 1,
+      "color": "#B8352B"
+    },
+    {
+      "id": "red_lentils",
+      "name_nl": "rode linzen",
+      "group": "dry",
+      "match_weight": 1,
+      "color": "#E08A3C"
+    },
+    {
+      "id": "garam_masala",
+      "name_nl": "garam masala",
+      "group": "spices_sauces",
+      "match_weight": 1,
+      "color": "#8A5A2B"
+    },
+    {
+      "id": "noodles",
+      "name_nl": "noedels",
+      "group": "dry",
+      "match_weight": 1,
+      "color": "#E8CF8E"
+    },
+    {
+      "id": "mushrooms",
+      "name_nl": "champignons",
+      "group": "produce",
+      "match_weight": 3,
+      "color": "#B79A7A"
+    },
+    {
+      "id": "edamame",
+      "name_nl": "edamame",
+      "group": "chilled",
+      "match_weight": 2,
+      "color": "#7DAE4A"
+    },
+    {
+      "id": "miso_paste",
+      "name_nl": "misopasta",
+      "group": "spices_sauces",
+      "match_weight": 1,
+      "color": "#B9864A"
+    },
+    {
+      "id": "soy_sauce",
+      "name_nl": "sojasaus",
+      "group": "spices_sauces",
+      "match_weight": 1,
+      "color": "#4A2C1A"
+    },
+    {
+      "id": "sweet_potato",
+      "name_nl": "zoete aardappel",
+      "group": "produce",
+      "match_weight": 3,
+      "color": "#E07B2E"
+    },
+    {
+      "id": "black_beans_canned",
+      "name_nl": "zwarte bonen",
+      "group": "dry",
+      "match_weight": 1,
+      "color": "#2B2422"
+    },
+    {
+      "id": "diced_tomatoes_canned",
+      "name_nl": "tomatenblokjes",
+      "group": "dry",
+      "match_weight": 1,
+      "color": "#B83A2E"
+    },
+    {
+      "id": "chipotle",
+      "name_nl": "chipotle",
+      "group": "spices_sauces",
+      "match_weight": 1,
+      "color": "#7A2E1E"
+    },
+    {
+      "id": "potatoes",
+      "name_nl": "aardappelen",
+      "group": "produce",
+      "match_weight": 2,
+      "color": "#E6CC8A"
+    },
+    {
+      "id": "carrots",
+      "name_nl": "wortelen",
+      "group": "produce",
+      "match_weight": 3,
+      "color": "#E8812E"
+    },
+    {
+      "id": "vegetarian_sausages",
+      "name_nl": "vegetarische worstjes",
+      "group": "chilled",
+      "match_weight": 2,
+      "color": "#A8653A"
+    },
+    {
+      "id": "butter",
+      "name_nl": "boter",
+      "group": "chilled",
+      "match_weight": 1,
+      "color": "#F3DB82"
+    },
+    {
+      "id": "harissa",
+      "name_nl": "harissa",
+      "group": "spices_sauces",
+      "match_weight": 1,
+      "color": "#A8321F"
+    },
+    {
+      "id": "couscous",
+      "name_nl": "couscous",
+      "group": "dry",
+      "match_weight": 1,
+      "color": "#E9D59A"
+    },
+    {
+      "id": "black_pepper",
+      "name_nl": "zwarte peper",
+      "group": "spices_sauces",
+      "match_weight": 0,
+      "color": "#3A3330"
+    }
+  ]
+}

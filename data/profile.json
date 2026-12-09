@@ -1,0 +1,11 @@
+{
+  "household_size": 2,
+  "default_servings": 4,
+  "serving_options": [2, 4, 6, 8],
+  "preferred_methods": ["one_pot", "wok", "traybake", "oven", "airfryer"],
+  "preferred_cuisines": ["italian", "thai", "japanese", "mediterranean", "belgian", "middle_eastern", "mexican", "chinese", "indian"],
+  "preferred_proteins": ["chickpeas", "cheese", "beans", "vegetarian_meat_substitutes", "eggs", "lentils"],
+  "preferred_bases": ["pasta", "noodles", "sweet_potatoes", "gnocchi", "couscous", "wraps", "rice"],
+  "spice_preference": "spicy",
+  "primary_retailer": "Colruyt"
+}
