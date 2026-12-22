@@ -43,7 +43,6 @@ export interface Recipe {
   base_tags: string[];
   spice_level: 'mild' | 'moderate' | 'spicy' | 'unknown';
   seasoning_tip?: string;
-  salt_tip?: string;
   reheatable: boolean | null;
   freezer_friendly: boolean | null;
   ingredients: IngredientLine[];

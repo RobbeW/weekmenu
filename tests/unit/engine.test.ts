@@ -32,7 +32,7 @@ const line = (over: Partial<IngredientLine>): IngredientLine => ({
   ingredient_id: 'spinach', display_name_nl: 'spinazie', amount_kind: 'exact', amount: rat(250), amount_max: null,
   unit: 'g', basis: 'as_sold', required: true, package: null, preparation_note: null, ...over,
 });
-const recipeWith = (id: string, lines: IngredientLine[]): Recipe => ({ ...R('gnocchi'), id, ingredients: lines, seasoning_tip: undefined, salt_tip: undefined });
+const recipeWith = (id: string, lines: IngredientLine[]): Recipe => ({ ...R('gnocchi'), id, ingredients: lines, seasoning_tip: undefined });
 
 it('scales and labels source units without assuming a mass or volume conversion', () => {
   const recipe = recipeWith('counts', [
@@ -48,12 +48,18 @@ it('scales and labels source units without assuming a mass or volume conversion'
 
 describe('catalogue (A01)', () => {
   it('accepts the public catalogue', () => {
-    expect(catalogue.recipes).toHaveLength(48);
-    expect(ctx.list).toHaveLength(48);
+    expect(catalogue.recipes).toHaveLength(42);
+    expect(ctx.list).toHaveLength(42);
+  });
+  it('keeps every recipe to at most two pans, trays or dishes', () => {
+    for (const r of catalogue.recipes) {
+      expect(r.vessel_count, r.id).not.toBeNull();
+      expect(r.vessel_count, r.id).toBeLessThanOrEqual(2);
+    }
   });
   it('publishes adapted recipes with credit and without photos or personal records', () => {
     const adapted = originalCatalogue.recipes.filter((r) => r.provenance.source_type === 'adaptation') as unknown as Recipe[];
-    expect(adapted).toHaveLength(40);
+    expect(adapted).toHaveLength(34);
     for (const r of adapted) {
       expect(r.provenance.author, r.id).toBeTruthy();
       expect(r.provenance.source_url, r.id).toMatch(/^https:/);

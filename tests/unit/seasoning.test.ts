@@ -7,15 +7,14 @@ import { loadPlan } from '../../src/platform/storage';
 import original from '../../data/catalogue.json';
 
 for (const personal of [false, true]) {
-  it(`seasons each available recipe once and exports its tip (personal=${personal})`, () => {
+  it(`seasons each available recipe once and explains the spices (personal=${personal})`, () => {
     const { catalogue, ctx } = buildEngine({ personal });
     for (const recipe of catalogue.recipes) {
-      expect(recipe.seasoning_tip, recipe.id).toBeTruthy();
       expect(recipe.spice_level).toBe('spicy');
       const text = serializeRecipe(recipe, 4, ctx.taxonomy);
-      expect(text).toContain(recipe.seasoning_tip);
-      expect(recipe.salt_tip, recipe.id).toBeTruthy();
-      expect(text).toContain(`Peper en zout · ${recipe.salt_tip}`);
+      if (recipe.seasoning_tip) expect(text).toContain(recipe.seasoning_tip);
+      else expect(recipe.instructions_nl.join(' '), recipe.id).toMatch(/chili|cayenne|harissa|sriracha|rode peper/);
+      expect(text).not.toContain('Peper en zout ·');
       for (const id of ['salt', 'black_pepper']) {
         expect(recipe.ingredients.some(l => l.ingredient_id === id)).toBe(true);
       }

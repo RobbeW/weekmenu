@@ -4,9 +4,8 @@ import type { IngredientLine, Rational, Recipe, TaxonomyEntry, Unit } from './ty
 // scaler handles both the recipe and its contribution to the shopping list.
 export interface Seasoning {
   spices: Record<string, Rational & { unit: Unit }>;
-  tip: string;
-  /** When to add pepper and salt in this dish. */
-  salt: string;
+  /** Only when the recipe steps do not say when to add the spices. */
+  tip?: string;
 }
 
 export function season(recipe: Recipe, rule: Seasoning | undefined, taxonomy: Map<string, TaxonomyEntry>): Recipe {
@@ -28,7 +27,7 @@ export function season(recipe: Recipe, rule: Seasoning | undefined, taxonomy: Ma
     line.amount_max = null;
     line.unit = unit;
   }
-  if (!ingredients.some(l => l.ingredient_id === 'black_pepper')) add('black_pepper', 'Versgemalen');
-  if (!ingredients.some(l => l.ingredient_id === 'salt')) add('salt', 'Proef eerst en voeg alleen toe als het nodig is.');
-  return { ...recipe, ingredients, spice_level: 'spicy', seasoning_tip: rule.tip, salt_tip: rule.salt };
+  if (!ingredients.some(l => l.ingredient_id === 'black_pepper')) add('black_pepper', null);
+  if (!ingredients.some(l => l.ingredient_id === 'salt')) add('salt', null);
+  return { ...recipe, ingredients, spice_level: 'spicy', seasoning_tip: rule.tip };
 }

@@ -7,8 +7,7 @@
         "unit": "tsp"
       }
     },
-    "tip": "Meng de chilivlokken met de olijfolie voor de gnocchi de oven in gaan.",
-    "salt": "Kruid de gnocchi en groenten met zwarte peper en een snuf zout voor ze de oven in gaan. Feta is al zout, dus proef op het einde."
+    "tip": "Meng de chilivlokken met de olijfolie voor de gnocchi de oven in gaan."
   },
   "curry": {
     "spices": {
@@ -18,8 +17,7 @@
         "unit": "tbsp"
       }
     },
-    "tip": "Bak de currypasta tot ze geurt. Roer dan pas de kokosmelk erdoor.",
-    "salt": "Zout het kookwater van de rijst. Proef de curry na het pruttelen en werk af met zout en zwarte peper."
+    "tip": "Bak de currypasta tot ze geurt. Roer dan pas de kokosmelk erdoor."
   },
   "dhal": {
     "spices": {
@@ -34,8 +32,7 @@
         "unit": "tsp"
       }
     },
-    "tip": "Rooster de komijn met de garam masala en roer de cayenne door de kokosmelk.",
-    "salt": "Voeg het zout toe als de linzen zacht zijn en maal er dan royaal zwarte peper over."
+    "tip": "Rooster de komijn met de garam masala en roer de cayenne door de kokosmelk."
   },
   "noodles": {
     "spices": {
@@ -45,8 +42,7 @@
         "unit": "tsp"
       }
     },
-    "tip": "Bak de vlokken kort mee met de champignons en blus met het kookvocht.",
-    "salt": "Maal zwarte peper over de champignons. Miso en sojasaus zijn al zout, dus extra zout is meestal niet nodig."
+    "tip": "Bak de vlokken kort mee met de champignons en blus met het kookvocht."
   },
   "chilli": {
     "spices": {
@@ -66,8 +62,7 @@
         "unit": "tsp"
       }
     },
-    "tip": "Bak komijn en gerookte paprika de laatste halve minuut mee met de chipotle.",
-    "salt": "Zout de zoete aardappel en paprika tijdens het bakken. Proef de chili na het stoven opnieuw en voeg zwarte peper toe."
+    "tip": "Bak komijn en gerookte paprika de laatste halve minuut mee met de chipotle."
   },
   "stoemp": {
     "spices": {
@@ -77,8 +72,7 @@
         "unit": "tsp"
       }
     },
-    "tip": "Roer de cayenne door de warme boter en stamp ze door de wortelen.",
-    "salt": "Zout het kookwater van de aardappelen en wortelen. Werk de stoemp af met zout en veel versgemalen peper."
+    "tip": "Roer de cayenne door de warme boter en stamp ze door de wortelen."
   },
   "harissa": {
     "spices": {
@@ -93,8 +87,7 @@
         "unit": "tsp"
       }
     },
-    "tip": "Roer de harissa en cayenne los met de olie en wrijf er de kikkererwten mee in.",
-    "salt": "Meng zwarte peper en een snuf zout door de kikkererwten en groenten. Reken op het zout van de feta."
+    "tip": "Roer de harissa en cayenne los met de olie en wrijf er de kikkererwten mee in."
   },
   "couscous": {
     "spices": {
@@ -109,8 +102,7 @@
         "unit": "tsp"
       }
     },
-    "tip": "Bak de helft van de harissa mee met de courgette en los de rest met de cayenne op in het hete water.",
-    "salt": "Los een snuf zout op in het kokende water. Werk af met zwarte peper en proef samen met de feta."
+    "tip": "Bak de helft van de harissa mee met de courgette en los de rest met de cayenne op in het hete water."
   },
   "foodlove_aubergine_feta_traybake": {
     "spices": {
@@ -119,9 +111,7 @@
         "d": 1,
         "unit": "tsp"
       }
-    },
-    "tip": "Verdeel de chilivlokken gelijk over de honing en de krokante topping.",
-    "salt": "Kruid de aubergine en courgette met peper en zout voor het roosteren. De kaas brengt zelf ook zout mee."
+    }
   },
   "foodlove_mediterrane_tortelloni": {
     "spices": {
@@ -131,8 +121,7 @@
         "unit": "tsp"
       }
     },
-    "tip": "Fruit de cayenne kort mee met de knoflook en Italiaanse kruiden.",
-    "salt": "Zout de ui en courgette licht. Olijven en gedroogde tomaten zijn al zout, dus proef voor je bijkruidt met peper en zout."
+    "tip": "Fruit de cayenne kort mee met de knoflook en Italiaanse kruiden."
   },
   "foodlove_romige_orzotto": {
     "spices": {
@@ -142,8 +131,7 @@
         "unit": "tsp"
       }
     },
-    "tip": "Bak de helft mee met de champignons en strooi de rest over de orzotto.",
-    "salt": "Zout de champignons pas als ze bruin zijn. Proef de orzotto na de bouillon en de kruidenkaas en maal er zwarte peper over."
+    "tip": "Bak de helft mee met de champignons en strooi de rest over de orzotto."
   },
   "ah_tofu_paksoi_traybake": {
     "spices": {
@@ -158,8 +146,7 @@
         "unit": "piece"
       }
     },
-    "tip": "Roer de sriracha door de hoisinsaus en bewaar de verse peper voor de afwerking.",
-    "salt": "Kruid de tofu met zwarte peper. Soja- en hoisinsaus zijn al zout, dus extra zout is meestal niet nodig."
+    "tip": "Roer de sriracha door de hoisinsaus en bewaar de verse peper voor de afwerking."
   },
   "ah_gnocchi_feta_traybake": {
     "spices": {
@@ -169,8 +156,7 @@
         "unit": "tsp"
       }
     },
-    "tip": "Meng de vlokken met de tomaten en olie voor het roosteren.",
-    "salt": "Zout de gnocchi en maal zwarte peper over de tomaten. Proef de saus opnieuw als de kaas erdoor zit."
+    "tip": "Meng de vlokken met de tomaten en olie voor het roosteren."
   },
   "ah_wortel_kriel_traybake": {
     "spices": {
@@ -184,31 +170,7 @@
         "d": 2,
         "unit": "tsp"
       }
-    },
-    "tip": "Pureer de harissa en cayenne met het wortelloof en proef de saus voor je ze over de groenten lepelt.",
-    "salt": "Kruid de krieltjes en wortelen met peper en zout voor het roosteren. Breng ook de harissasaus op smaak."
-  },
-  "veggilaine_pompoengalette": {
-    "spices": {
-      "chili_flakes": {
-        "n": 3,
-        "d": 2,
-        "unit": "tsp"
-      }
-    },
-    "tip": "Meng de vlokken door de ricotta voor een pittig contrast met de uienchutney.",
-    "salt": "Roer zwarte peper en een snuf zout door de ricotta en kruid ook de pompoen voor het bakken."
-  },
-  "veggilaine_tofusate": {
-    "spices": {
-      "sambal_badjak": {
-        "n": 5,
-        "d": 2,
-        "unit": "tbsp"
-      }
-    },
-    "tip": "Laat de sambal even meebakken met de knoflook voordat de kokosmelk erbij gaat.",
-    "salt": "Maal zwarte peper door de marinade. De sojasaus en komkommer bevatten al zout, dus proef de pindasaus voor je extra zout toevoegt."
+    }
   },
   "karola_mediterrane_pasta": {
     "spices": {
@@ -218,8 +180,7 @@
         "unit": "tsp"
       }
     },
-    "tip": "Bak de chilivlokken kort mee met de tomatenpuree.",
-    "salt": "Zout de groenten tijdens het bakken. Werk af met zwarte peper en proef samen met de olijven en witte kaas."
+    "tip": "Bak de chilivlokken kort mee met de tomatenpuree."
   },
   "karola_witloof_traybake": {
     "spices": {
@@ -229,8 +190,7 @@
         "unit": "tsp"
       }
     },
-    "tip": "Meng de vlokken met de rozemarijn en olie voor het roosteren.",
-    "salt": "Kruid de groenten royaal met peper en zout voor het roosteren. Dat verzacht de bitterheid van het witloof."
+    "tip": "Meng de vlokken met de rozemarijn en olie voor het roosteren."
   },
   "karola_asperge_pasta": {
     "spices": {
@@ -239,25 +199,7 @@
         "d": 4,
         "unit": "tsp"
       }
-    },
-    "tip": "Bak de chilivlokken even mee met de ui en knoflook.",
-    "salt": "Zout het kookwater van de asperges. Kruid de saus met zwarte peper en proef voor je zout toevoegt, want de harde kaas is al zout."
-  },
-  "ah_1202140": {
-    "spices": {
-      "cayenne": {
-        "n": 1,
-        "d": 1,
-        "unit": "tsp"
-      },
-      "smoked_paprika": {
-        "n": 2,
-        "d": 1,
-        "unit": "tsp"
-      }
-    },
-    "tip": "Roer de cayenne met het gerookte paprikapoeder door de linzen.",
-    "salt": "Zout de aubergine en het kookwater van de aardappelen. Kruid de linzen en de witte saus met zwarte peper en zout."
+    }
   },
   "ah_1200853": {
     "spices": {
@@ -266,9 +208,7 @@
         "d": 1,
         "unit": "piece"
       }
-    },
-    "tip": "Bak de helft van de peper mee met de groenten en gebruik de rest als topping.",
-    "salt": "Zout de sperziebonen en kool tijdens het wokken. Kruid de pindasaus met zwarte peper en een snuf zout."
+    }
   },
   "ah_1197989": {
     "spices": {
@@ -278,8 +218,7 @@
         "unit": "tsp"
       }
     },
-    "tip": "Schep de chilivlokken met de olie door de broccoli voordat die de airfryer in gaat.",
-    "salt": "Meng de broccoli en ui met peper en zout voor ze de airfryer in gaan. Proef opnieuw met de geitenkaas."
+    "tip": "Schep de chilivlokken met de olie door de broccoli voordat die de airfryer in gaat."
   },
   "ah_1302799": {
     "spices": {
@@ -288,9 +227,7 @@
         "d": 2,
         "unit": "tbsp"
       }
-    },
-    "tip": "Meng de harissakruiden met olie en bestrijk ook de snijvlakken van de kool.",
-    "salt": "Zout de kool en de parelcouscous. Kruid de muntsaus met zwarte peper en een snuf zout."
+    }
   },
   "ah_1201744": {
     "spices": {
@@ -310,8 +247,7 @@
         "unit": "tsp"
       }
     },
-    "tip": "Bak de komijn, gerookte paprika en cayenne de laatste minuut mee met de kikkererwten.",
-    "salt": "Meng de kikkererwten met peper en zout voor het bakken. Roer ook een snuf zout door de yoghurt."
+    "tip": "Bak de komijn, gerookte paprika en cayenne de laatste minuut mee met de kikkererwten."
   },
   "ah_349638": {
     "spices": {
@@ -321,8 +257,7 @@
         "unit": "tsp"
       }
     },
-    "tip": "Laat de vlokken meetrekken in de kokosmelk met zoete chilisaus.",
-    "salt": "Zout de paksoi en paprika licht tijdens het wokken. Werk de saus af met zwarte peper en zout."
+    "tip": "Laat de vlokken meetrekken in de kokosmelk met zoete chilisaus."
   },
   "ah_1194239": {
     "spices": {
@@ -332,19 +267,7 @@
         "unit": "tsp"
       }
     },
-    "tip": "Roer de chilivlokken door de tahindressing en laat die even trekken.",
-    "salt": "Strooi een snuf zout over de komkommer en maal zwarte peper door de dressing. De sojasaus is al zout, dus proef eerst."
-  },
-  "ah_1202145": {
-    "spices": {
-      "chili_flakes": {
-        "n": 2,
-        "d": 1,
-        "unit": "tsp"
-      }
-    },
-    "tip": "Stoof de vlokken kort mee met de prei en de knoflook.",
-    "salt": "Kruid de spinazie en prei met peper en zout en proef ook het ricottamengsel voor je de lasagne opbouwt."
+    "tip": "Roer de chilivlokken door de tahindressing en laat die even trekken."
   },
   "ah_1193971": {
     "spices": {
@@ -353,9 +276,7 @@
         "d": 1,
         "unit": "tsp"
       }
-    },
-    "tip": "Voeg de vlokken tegelijk met de gember en knoflook toe aan de wok.",
-    "salt": "Maal zwarte peper over de tofu. Zout het kookwater van de rijst; de sojasaus kruidt de roerbak."
+    }
   },
   "ah_454204": {
     "spices": {
@@ -395,8 +316,7 @@
         "unit": "piece"
       }
     },
-    "tip": "Bak de fijngesneden knoflook en rode peper mee met de wokgroenten. Voeg de laatste 30 seconden de komijn, gerookte paprika, chipotle en oregano toe, en dan de bonen en tofu. Knijp er vlak voor het serveren limoen over.",
-    "salt": "Zout het kookwater van de rijst. Kruid de bonen en groenten met zout en zwarte peper en proef opnieuw na het limoensap."
+    "tip": "Bak de fijngesneden knoflook en rode peper mee met de wokgroenten. Voeg de laatste 30 seconden de komijn, gerookte paprika, chipotle en oregano toe, en dan de bonen en tofu. Knijp er vlak voor het serveren limoen over."
   },
   "ah_459706": {
     "spices": {
@@ -406,8 +326,7 @@
         "unit": "tsp"
       }
     },
-    "tip": "Roer de vlokken door de zwartebonensaus en verwarm die kort met de tofu.",
-    "salt": "Kruid de rijst met zwarte peper. De zwartebonensaus is al zout, dus proef voor je extra zout toevoegt."
+    "tip": "Roer de vlokken door de zwartebonensaus en verwarm die kort met de tofu."
   },
   "ah_547888": {
     "spices": {
@@ -416,9 +335,7 @@
         "d": 1,
         "unit": "tsp"
       }
-    },
-    "tip": "Roer de vlokken door de gember-knoflooksaus voor de laatste wokbeurt.",
-    "salt": "Zout het kookwater van de rijst en maal zwarte peper over de tofu. Proef de woksaus voor je extra zout toevoegt."
+    }
   },
   "karola_regenboogwok": {
     "spices": {
@@ -427,9 +344,7 @@
         "d": 1,
         "unit": "piece"
       }
-    },
-    "tip": "Wok de helft van de fijngesneden peper mee en roer de rest door de pindasaus.",
-    "salt": "Kruid de gebakken rijst met peper en zout. De sojasaus zout de wokgroenten en de pindasaus al."
+    }
   },
   "karola_paksoinoedels": {
     "spices": {
@@ -438,9 +353,7 @@
         "d": 1,
         "unit": "tsp"
       }
-    },
-    "tip": "Klop de sriracha door de honing en rijstazijn voordat je de saus toevoegt.",
-    "salt": "Maal zwarte peper over de paddenstoelen en spiegeleieren. Zout alleen de eieren; de sojasaus kruidt de noedels."
+    }
   },
   "karola_zoetzure_groenten": {
     "spices": {
@@ -449,9 +362,7 @@
         "d": 2,
         "unit": "tsp"
       }
-    },
-    "tip": "Roer de cayenne door het ananassap zodat de pit gelijkmatig verdeeld is.",
-    "salt": "Maal zwarte peper over de groenten. Proef de saus eerst, want sojasaus en ketchup bevatten al zout."
+    }
   },
   "foodlove_pompoenorzotto": {
     "spices": {
@@ -460,9 +371,7 @@
         "d": 1,
         "unit": "tsp"
       }
-    },
-    "tip": "Meng de vlokken met de honing en wijnazijn en laat even trekken.",
-    "salt": "Kruid de pompoen en het witloof met peper en zout voor ze op de orzo gaan. Proef opnieuw na de haverroom."
+    }
   },
   "foodlove_balletjespasta": {
     "spices": {
@@ -477,8 +386,7 @@
         "unit": "tsp"
       }
     },
-    "tip": "Fruit de cayenne mee met de spruitjes. Schep de krokante chili-olie pas van het vuur door de pasta.",
-    "salt": "Zout de spruitjes tijdens het bakken. De bouillon is al zout, dus breng pas op het einde op smaak met zwarte peper en zout."
+    "tip": "Fruit de cayenne mee met de spruitjes. Schep de krokante chili-olie pas van het vuur door de pasta."
   },
   "foodlove_worstjesgnocchi": {
     "spices": {
@@ -488,8 +396,7 @@
         "unit": "tsp"
       }
     },
-    "tip": "Bak de cayenne kort mee met de paprika en tijm en blus meteen met bouillon.",
-    "salt": "Zout de champignons pas als ze bruin zijn. Mosterd, sojasaus en bouillon zijn al zout, dus proef de saus en voeg zwarte peper toe."
+    "tip": "Bak de cayenne kort mee met de paprika en tijm en blus meteen met bouillon."
   },
   "foodlove_seitanstoverij": {
     "spices": {
@@ -499,8 +406,7 @@
         "unit": "tsp"
       }
     },
-    "tip": "Strooi de cayenne over de gebakken champignons voor de bouillon erbij gaat.",
-    "salt": "Kruid de seitan met zwarte peper tijdens het bakken. Proef het zout pas na het sudderen, want bouillon en sojasaus koken in."
+    "tip": "Strooi de cayenne over de gebakken champignons voor de bouillon erbij gaat."
   },
   "karola_shakshuka": {
     "spices": {
@@ -515,19 +421,7 @@
         "unit": "tsp"
       }
     },
-    "tip": "Bak de vlokken kort mee met de komijn en de tomatenpuree.",
-    "salt": "Zout de aardappelen tijdens het bakken en breng de saus op smaak voor de eieren erin gaan. Maal zwarte peper over de eieren."
-  },
-  "karola_auberginelasagne": {
-    "spices": {
-      "chili_flakes": {
-        "n": 1,
-        "d": 1,
-        "unit": "tsp"
-      }
-    },
-    "tip": "Laat de chilivlokken met de tomaten en rozemarijn meepruttelen.",
-    "salt": "Veeg het zout goed van de aubergine. Kruid de tomatensaus en champignons met zwarte peper en proef voor je extra zout toevoegt."
+    "tip": "Bak de vlokken kort mee met de komijn en de tomatenpuree."
   },
   "karola_pompoenlasagne": {
     "spices": {
@@ -536,20 +430,7 @@
         "d": 4,
         "unit": "tsp"
       }
-    },
-    "tip": "Bak de cayenne kort mee met de knoflook en kaneel.",
-    "salt": "Kruid de pompoen en paprika met peper en zout voor het roosteren. Proef de saus als de olijven erbij zijn."
-  },
-  "karola_champignonovenschotel": {
-    "spices": {
-      "cayenne": {
-        "n": 1,
-        "d": 1,
-        "unit": "tsp"
-      }
-    },
-    "tip": "Roer de cayenne samen met het gerookte paprikapoeder door de champignons.",
-    "salt": "Zout het kookwater van de aardappel en knolselder. Kruid de puree en de vulling met zwarte peper; de sojasaus brengt al zout mee."
+    }
   },
   "karola_broccoli_mozzarella": {
     "spices": {
@@ -558,25 +439,16 @@
         "d": 1,
         "unit": "tsp"
       }
-    },
-    "tip": "Meng de chilivlokken met de gebakken ui voordat de groenten de oven in gaan.",
-    "salt": "Klop peper en zout door het eimengsel en kruid ook de tomatensalade."
+    }
   },
   "karola_gevulde_paprika": {
     "spices": {
-      "hot_paprika": {
-        "n": 3,
-        "d": 2,
-        "unit": "tsp"
-      },
       "cayenne": {
-        "n": 1,
-        "d": 2,
+        "n": 3,
+        "d": 4,
         "unit": "tsp"
       }
-    },
-    "tip": "Bak het pikante paprikapoeder en de cayenne met de komijn door de vulling.",
-    "salt": "Wrijf de paprika’s in met peper en zout. Proef de vulling na de sojasaus en tomaten voor je bijkruidt."
+    }
   },
   "karola_frittata": {
     "spices": {
@@ -586,8 +458,7 @@
         "unit": "tsp"
       }
     },
-    "tip": "Fruit de vlokken kort mee met de paprika voor je de eieren toevoegt.",
-    "salt": "Kruid de paprika met peper en zout en klop ook een snuf door de eieren."
+    "tip": "Fruit de vlokken kort mee met de paprika voor je de eieren toevoegt."
   },
   "ah_1188960": {
     "spices": {
@@ -596,9 +467,7 @@
         "d": 1,
         "unit": "tsp"
       }
-    },
-    "tip": "Roer de vlokken door de boemboe en kokosmelk en laat zachtjes inkoken.",
-    "salt": "Zout het kookwater van de rijst en maal zwarte peper over de tempeh. Proef de boemboesaus voor je extra zout toevoegt."
+    }
   },
   "ah_1302837": {
     "spices": {
@@ -607,9 +476,7 @@
         "d": 1,
         "unit": "tsp"
       }
-    },
-    "tip": "Meng de vlokken met de sesamolie en schep die op het einde door de noedels.",
-    "salt": "Maal zwarte peper over de groenten. De japchae-pasta is al gekruid, dus voeg alleen zout toe als het nodig is."
+    }
   },
   "ah_377928": {
     "spices": {
@@ -618,8 +485,6 @@
         "d": 1,
         "unit": "tsp"
       }
-    },
-    "tip": "Bak de vlokken kort mee met de gember en knoflook voor je de courgette toevoegt.",
-    "salt": "Zout de courgette licht en maal er zwarte peper over. De sojasaus is al zout, dus proef eerst."
+    }
   }
 }

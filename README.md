@@ -13,4 +13,4 @@ Use Node.js 24. Open `Start Weekmenu (Windows).bat` or `Start Weekmenu (Mac).com
 
 ## Recipes
 
-`data/catalogue.json` holds 48 recipes. Forty are adapted from FoodLove, Allerhande and Karola’s Kitchen, with the steps in our own words. Each one names its author and links to the original recipe.
+`data/catalogue.json` holds 42 simple recipes that need at most two pans. Thirty-four are adapted from FoodLove, Allerhande and Karola’s Kitchen, with the steps in our own words. Each one names its author and links to the original recipe.

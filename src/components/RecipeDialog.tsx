@@ -117,9 +117,8 @@ export function RecipeDialog(p: Props) {
 
             {r.instruction_mode === 'inline' && r.instructions_nl.length > 0 && <>
               <h3 className="recipe__section">Bereiding</h3>
-              {(r.seasoning_tip || r.salt_tip) && <div className="recipe__shared recipe__tips">
-                {r.seasoning_tip && <p><strong>Extra pit</strong> · {r.seasoning_tip}</p>}
-                {r.salt_tip && <p><strong>Peper en zout</strong> · {r.salt_tip}</p>}
+              {r.seasoning_tip && <div className="recipe__shared recipe__tips">
+                <p><strong>Extra pit</strong> · {r.seasoning_tip}</p>
               </div>}
               <ol className="recipe__steps">
                 {r.instructions_nl.map((s, i) => <li key={i}>{s}</li>)}
@@ -130,7 +129,7 @@ export function RecipeDialog(p: Props) {
                 <a className="recipe__source" href={r.provenance.source_url} target="_blank" rel="noopener noreferrer">Bekijk origineel recept</a>
               </p>
             )}
-            {r.provenance.author && <p className="recipe__note">Recept: {r.provenance.author}</p>}
+            {r.provenance.author && <p className="recipe__note">{r.provenance.source_type === 'adaptation' ? 'Naar een recept van' : 'Recept:'} {r.provenance.author}</p>}
             {photoCredit && <p className="recipe__note">Foto: {photoCredit}</p>}
           </div>
           <div className="recipe__footer">
