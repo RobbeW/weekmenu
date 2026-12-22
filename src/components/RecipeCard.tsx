@@ -15,7 +15,7 @@ interface Props {
 export function RecipeCard({ recipe, selected, shared, taxonomy, onToggle, onDetails }: Props) {
   const titleId = `title-${recipe.id}`;
   return (
-    <article className={`card reveal${selected ? ' is-selected' : ''}`} aria-labelledby={titleId}>
+    <article className={`card${selected ? ' is-selected' : ''}`} aria-labelledby={titleId}>
       <div className="card__media">
         <DishArt recipe={recipe} taxonomy={taxonomy} />
         {selected && (

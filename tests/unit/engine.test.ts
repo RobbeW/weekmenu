@@ -10,6 +10,7 @@ import { rankCandidates, sharedIngredients } from '../../src/domain/recommend';
 import type { IngredientLine, PlanAction, PlanState, Recipe } from '../../src/domain/types';
 import { loadPlan, savePlan, STORAGE_KEY, type StorageAdapter } from '../../src/platform/storage';
 import ingredientsJson from '../../data/ingredients.json';
+import originalCatalogue from '../../data/catalogue.json';
 
 const { ctx, catalogue } = buildEngine({ personal: false });
 const R = (id: string) => ctx.recipes.get(id)!;
@@ -31,22 +32,38 @@ const line = (over: Partial<IngredientLine>): IngredientLine => ({
   ingredient_id: 'spinach', display_name_nl: 'spinazie', amount_kind: 'exact', amount: rat(250), amount_max: null,
   unit: 'g', basis: 'as_sold', required: true, package: null, preparation_note: null, ...over,
 });
-const recipeWith = (id: string, lines: IngredientLine[]): Recipe => ({ ...R('gnocchi'), id, ingredients: lines });
+const recipeWith = (id: string, lines: IngredientLine[]): Recipe => ({ ...R('gnocchi'), id, ingredients: lines, seasoning_tip: undefined, salt_tip: undefined });
 
 it('scales and labels source units without assuming a mass or volume conversion', () => {
   const recipe = recipeWith('counts', [
     line({ unit: 'handful', amount: rat(1) }),
-    line({ ingredient_id: 'black_pepper', unit: 'knifepoint', amount: rat(1) }),
-    line({ ingredient_id: 'black_pepper', unit: 'pinch', amount: rat(1) }),
-    line({ ingredient_id: 'black_pepper', unit: 'sprig', amount: rat(1) }),
-    line({ ingredient_id: 'black_pepper', unit: 'cm', amount: rat(4) }),
+    line({ ingredient_id: 'garam_masala', unit: 'knifepoint', amount: rat(1) }),
+    line({ ingredient_id: 'garam_masala', unit: 'pinch', amount: rat(1) }),
+    line({ ingredient_id: 'garam_masala', unit: 'sprig', amount: rat(1) }),
+    line({ ingredient_id: 'garam_masala', unit: 'cm', amount: rat(4) }),
   ]);
   const rows = aggregateGroceries([{ recipe, servings: recipe.base_servings * 2 }], ctx.taxonomy);
   expect(rows.map(formatQuantity)).toEqual(['2 handenvol', '8 cm', '2 mespunten', '2 snuifjes', '2 takjes']);
 });
 
 describe('catalogue (A01)', () => {
-  it('accepts the demo catalogue', () => expect(catalogue.recipes).toHaveLength(8));
+  it('accepts the public catalogue', () => {
+    expect(catalogue.recipes).toHaveLength(48);
+    expect(ctx.list).toHaveLength(48);
+  });
+  it('publishes adapted recipes with credit and without photos or personal records', () => {
+    const adapted = originalCatalogue.recipes.filter((r) => r.provenance.source_type === 'adaptation') as unknown as Recipe[];
+    expect(adapted).toHaveLength(40);
+    for (const r of adapted) {
+      expect(r.provenance.author, r.id).toBeTruthy();
+      expect(r.provenance.source_url, r.id).toMatch(/^https:/);
+      expect(r.image, r.id).toBeNull();
+    }
+    expect(JSON.stringify(originalCatalogue)).not.toMatch(/recipe-images|usage_scope|personal_adaptation|image_source_url/);
+    const uncredited = structuredClone(catalogue);
+    uncredited.recipes.find((r) => r.provenance.source_type === 'adaptation')!.provenance.author = null;
+    expect(validateCatalogue(uncredited, ingredientsJson.ingredients as never).ok).toBe(false);
+  });
   it('rejects unapproved or unresolved records', () => {
     const bad = structuredClone(catalogue);
     bad.recipes[0]!.provenance.rights_status = 'pending';
@@ -157,13 +174,13 @@ describe('quantities', () => {
   it('A13: ranges scale both bounds; unspecified stays unspecified', () => {
     const a = recipeWith('a', [
       line({ amount_kind: 'range', amount: rat(100), amount_max: rat(150) }),
-      line({ ingredient_id: 'black_pepper', amount_kind: 'unspecified', amount: null, unit: 'unknown' }),
+      line({ ingredient_id: 'garam_masala', amount_kind: 'unspecified', amount: null, unit: 'unknown' }),
     ]);
     const rows = aggregateGroceries([{ recipe: a, servings: 6 }], ctx.taxonomy);
     const spin = rows.find((r) => r.ingredient_id === 'spinach')!;
     expect([spin.amount, spin.amount_max]).toEqual([rat(150), rat(225)]);
     expect(formatQuantity(spin)).toBe('150–225 g');
-    expect(formatQuantity(rows.find((r) => r.ingredient_id === 'black_pepper')!)).toBe('Hoeveelheid niet vermeld');
+    expect(formatQuantity(rows.find((r) => r.ingredient_id === 'garam_masala')!)).toBe('Hoeveelheid niet vermeld');
   });
   it('rational add stays reduced', () => expect(add(rat(1, 3), rat(1, 6))).toEqual(rat(1, 2)));
 });
@@ -182,12 +199,15 @@ describe('groceries and export', () => {
     };
     const text = serializeRecipe(recipe, 2, ctx.taxonomy);
     expect(text).toContain('Ovenschotel met spinazie\n2 porties');
-    expect(text).toContain('• 125 g — spinazie\n• 50 g — feta (optioneel · Verkruimeld)\n• 100 ml — water');
+    expect(text).toContain('• 125 g — spinazie\n• 50 g — witte kaas met vegetarisch stremsel (optioneel · Verkruimeld)\n• 100 ml — water');
     expect(text).toContain('Bereiding\n1. Laat de spinazie slinken.\n2. Serveer met de feta.');
     expect(text).toContain('Bron: Kookblog\nhttps://example.com/recept');
     expect(aggregateGroceries([{ recipe, servings: 2 }], ctx.taxonomy).map((row) => row.ingredient_id)).toEqual(['spinach']);
   });
-  const final = ['gnocchi', 'harissa', 'couscous'].map((id) => ({ recipe: R(id), servings: 4 }));
+  // A14 and A21 specify the original synthetic quantities before household seasoning.
+  const final = ['gnocchi', 'harissa', 'couscous'].map((id) => ({
+    recipe: originalCatalogue.recipes.find(r => r.id === id) as Recipe, servings: 4,
+  }));
   it('A14: the synthetic selection matches all nine expected totals', () => {
     const rows = aggregateGroceries(final, ctx.taxonomy);
     const got = Object.fromEntries(rows.map((r) => [r.name_nl, [r.amount!.n / r.amount!.d, r.unit, r.basis]]));
@@ -195,17 +215,17 @@ describe('groceries and export', () => {
       kerstomaten: [500, 'g', 'as_sold'],
       courgette: [3, 'piece', 'as_sold'],
       spinazie: [150, 'g', 'as_sold'],
-      feta: [500, 'g', 'as_sold'],
+      'witte kaas met vegetarisch stremsel': [500, 'g', 'as_sold'],
       gnocchi: [500, 'g', 'as_sold'],
       kikkererwten: [720, 'g', 'drained'],
       couscous: [300, 'g', 'as_sold'],
-      harissa: [45, 'ml', 'as_sold'],
+      'milde vegan harissa': [45, 'ml', 'as_sold'],
       olijfolie: [60, 'ml', 'as_sold'],
     });
-    expect(formatQuantity(rows.find((r) => r.name_nl === 'harissa')!)).toBe('3 el');
+    expect(formatQuantity(rows.find((r) => r.name_nl === 'milde vegan harissa')!)).toBe('3 el');
   });
   it('A15: exclusion survives quantity changes and is pruned when the key disappears', () => {
-    let s = arranged([['gnocchi', 'curry'], ['harissa', 'dhal'], ['couscous', 'chilli']]);
+    let s = arranged([['gnocchi', 'curry'], ['milde vegan harissa', 'dhal'], ['couscous', 'chilli']]);
     s = apply(s, { type: 'SELECT', slot_id: 'meal_1', recipe_id: 'gnocchi' });
     const spinach = groceryRows(s, ctx).find((r) => r.ingredient_id === 'spinach')!.key;
     s = apply(s, { type: 'TOGGLE_IN_HOUSE', grocery_key: spinach });
@@ -215,16 +235,16 @@ describe('groceries and export', () => {
     expect(s.excluded_grocery_keys).toEqual([]);
   });
   it('A16: optional lines excluded, required seasonings kept', () => {
-    const a = recipeWith('a', [line({}), line({ ingredient_id: 'feta', required: false }), line({ ingredient_id: 'black_pepper', amount_kind: 'to_taste', amount: null, unit: 'unknown' })]);
+    const a = recipeWith('a', [line({}), line({ ingredient_id: 'feta', required: false }), line({ ingredient_id: 'garam_masala', amount_kind: 'to_taste', amount: null, unit: 'unknown' })]);
     const rows = aggregateGroceries([{ recipe: a, servings: 4 }], ctx.taxonomy);
-    expect(rows.map((r) => r.ingredient_id)).toEqual(['spinach', 'black_pepper']);
+    expect(rows.map((r) => r.ingredient_id)).toEqual(['spinach', 'garam_masala']);
     expect(formatQuantity(rows[1]!)).toBe('Naar smaak');
   });
   it('A21: export text equals the reviewed list and omits excluded items and empty groups', () => {
     const rows = aggregateGroceries(final, ctx.taxonomy);
     const ex = rows.filter((r) => r.group === 'spices_sauces').map((r) => r.key);
     expect(serializeGroceries(rows, ex)).toBe(
-      ['Boodschappenlijst', '', 'Groenten en fruit', '3 stuks courgette', '500 g kerstomaten', '150 g spinazie', '', 'Koeling', '500 g feta', '500 g gnocchi', '', 'Droge voeding', '300 g couscous', '720 g kikkererwten (uitgelekt)'].join('\n'),
+      ['Boodschappenlijst', '', 'Groenten en fruit', '3 stuks courgette', '500 g kerstomaten', '150 g spinazie', '', 'Koeling', '500 g gnocchi', '500 g witte kaas met vegetarisch stremsel', '', 'Droge voeding', '300 g couscous', '720 g kikkererwten (uitgelekt)'].join('\n'),
     );
   });
 });

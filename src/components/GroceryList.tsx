@@ -1,5 +1,6 @@
 import { Check, Copy, Share } from 'lucide-react';
 import { formatQuantity, GROUPS, rowLabel, type GroceryRow } from '../domain/groceries';
+import { ManualCopy } from './ManualCopy';
 
 interface Props {
   idPrefix: string;
@@ -8,7 +9,7 @@ interface Props {
   selectedCount: number;
   meals: { title: string; servings: number }[];
   shareSupported: boolean;
-  manualText: string | null;
+  manualCopy: { text: string } | null;
   onToggle: (key: string) => void;
   onShare: () => void;
   onCopy: () => void;
@@ -93,11 +94,8 @@ export function GroceryList(p: Props) {
         )}
         {complete && p.shareSupported && !allInHouse && <p className="grocery__hint">Kies Notities in het deelmenu van je iPhone.</p>}
       </div>
-      {p.manualText !== null && (
-        <div className="grocery__manual">
-          <label htmlFor={`${p.idPrefix}-manual`}>Kopiëren lukte niet. Selecteer de tekst en kopieer ze zelf:</label>
-          <textarea id={`${p.idPrefix}-manual`} readOnly rows={8} value={p.manualText} onFocus={(e) => e.currentTarget.select()} />
-        </div>
+      {p.manualCopy && (
+        <ManualCopy label="Kopiëren lukte niet. Selecteer de tekst en kopieer ze zelf:" text={p.manualCopy.text} attempt={p.manualCopy} />
       )}
     </div>
   );

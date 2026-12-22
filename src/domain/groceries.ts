@@ -1,4 +1,4 @@
-import { add, formatRational, rat, toNumber } from './rational';
+import { add, formatMetric, formatRational, rat, toNumber } from './rational';
 import { scaleIngredients, type ScaledLine } from './quantities';
 import type { Basis, GroupId, Rational, Recipe, TaxonomyEntry, Unit } from './types';
 
@@ -30,7 +30,16 @@ export interface GroceryRow {
   spoon: 'el' | 'tl' | null;
 }
 
+/** Every household has these: they stay in the recipe but never go on the shopping list. */
+const ALWAYS_IN_HOUSE = new Set(['salt', 'black_pepper']);
+
 const GROUP_ORDER = new Map(GROUPS.map((g, i) => [g.id, i]));
+
+/** An unstated basis means the product as you buy it. Drained, dry and prepared amounts stay separate. */
+const groceryBasis = (basis: Basis): Basis => (basis === 'unspecified' ? 'as_sold' : basis);
+
+/** Keys saved before both spellings were merged. */
+export const currentGroceryKey = (key: string) => key.replace(/\|unspecified$/, '|as_sold');
 
 function rowKey(id: string, unit: Unit | 'qual', basis: Basis) {
   return `${id}|${unit}|${basis}`;
@@ -40,7 +49,8 @@ export function aggregateGroceries(selected: SelectedRecipe[], taxonomy: Map<str
   const rows = new Map<string, GroceryRow>();
   const addLine = (line: ScaledLine, recipeId: string) => {
     const qualitative = line.amount === null;
-    const key = rowKey(line.ingredient_id, qualitative ? 'qual' : line.unit, line.basis);
+    const basis = groceryBasis(line.basis);
+    const key = rowKey(line.ingredient_id, qualitative ? 'qual' : line.unit, basis);
     const tax = taxonomy.get(line.ingredient_id);
     let row = rows.get(key);
     if (!row) {
@@ -50,7 +60,7 @@ export function aggregateGroceries(selected: SelectedRecipe[], taxonomy: Map<str
         name_nl: tax?.name_nl ?? line.display_name_nl,
         group: tax?.group ?? 'other',
         unit: line.unit,
-        basis: line.basis,
+        basis,
         amount: null,
         amount_max: null,
         unknown_contributions: [],
@@ -75,7 +85,7 @@ export function aggregateGroceries(selected: SelectedRecipe[], taxonomy: Map<str
 
   for (const { recipe, servings } of selected) {
     for (const line of scaleIngredients(recipe, servings)) {
-      if (!line.required || !line.include_in_groceries) continue;
+      if (!line.required || !line.include_in_groceries || ALWAYS_IN_HOUSE.has(line.ingredient_id)) continue;
       addLine(line, recipe.id);
     }
   }
@@ -117,10 +127,10 @@ function formatAmount(a: Rational, row: Pick<GroceryRow, 'unit' | 'spoon'>): { t
     const spoons = formatRational({ n: a.n, d: a.d * perSpoon });
     return { text: `${spoons.text} ${row.spoon}`, approx: spoons.approx };
   }
-  const f = formatRational(a);
+  const f = row.unit === 'g' || row.unit === 'ml' ? formatMetric(a) : formatRational(a);
   if (row.unit === 'unknown') return f;
   const count = COUNT_UNIT_LABELS[row.unit];
-  const label = count?.[toNumber(a) === 1 ? 0 : 1] ?? row.unit;
+  const label = count?.[toNumber(a) <= 1 ? 0 : 1] ?? row.unit;
   return { text: `${f.text} ${label}`, approx: f.approx };
 }
 
@@ -130,11 +140,13 @@ export function formatQuantity(row: Pick<GroceryRow, 'amount' | 'amount_max' | '
   if (row.amount === null) return unknownLabel;
   const lo = formatAmount(row.amount, row);
   let text = lo.text;
+  let approx = lo.approx;
   if (row.amount_max) {
     const hi = formatAmount(row.amount_max, row);
     text = `${lo.text.split(' ')[0]}–${hi.text}`;
+    approx ||= hi.approx;
   }
-  if (lo.approx) text = `ca. ${text}`;
+  if (approx) text = `ca. ${text}`;
   if (row.unknown_contributions.length) text += ` + ${unknownLabel.toLowerCase()}`;
   return text;
 }

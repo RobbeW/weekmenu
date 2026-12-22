@@ -25,9 +25,9 @@
       .launch.is-playing .launch__plate--c { animation-delay: 260ms; }
       .launch.is-playing .launch__leaf { animation: launch-leaf 380ms cubic-bezier(0.22, 1, 0.36, 1) 390ms both; }
       .launch.is-playing .launch__title { animation: launch-rise 420ms cubic-bezier(0.22, 1, 0.36, 1) 200ms both; }
-      .launch.is-leaving { opacity: 0; transition: opacity 240ms cubic-bezier(0.2, 0, 0, 1); }
-      @keyframes launch-pop { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
-      @keyframes launch-leaf { from { opacity: 0; transform: scale(0.3) rotate(-35deg); } to { opacity: 1; transform: none; } }
+      .launch.is-leaving { pointer-events: none; opacity: 0; transition: opacity 240ms cubic-bezier(0.2, 0, 0, 1); }
+      @keyframes launch-pop { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: none; } }
+      @keyframes launch-leaf { from { opacity: 0; transform: scale(0.9) rotate(-35deg); } to { opacity: 1; transform: none; } }
       @keyframes launch-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
       @keyframes launch-fade { from { opacity: 0; } to { opacity: 1; } }
       @media (prefers-reduced-motion: reduce) {

@@ -1,7 +1,6 @@
 import { CheckCircle2, RefreshCw } from 'lucide-react';
 import type { Recipe, Slot, TaxonomyEntry } from '../domain/types';
 import { slotTitle } from './labels';
-import { SlotLoader } from './Loader';
 import { RecipeCard } from './RecipeCard';
 
 interface Props {
@@ -10,18 +9,17 @@ interface Props {
   recipes: Map<string, Recipe>;
   taxonomy: Map<string, TaxonomyEntry>;
   sharedFor: (recipe: Recipe, slotIndex: number) => string[];
-  busy: boolean;
   onToggle: (recipeId: string) => void;
   onDetails: (recipeId: string, trigger: HTMLButtonElement) => void;
   onRefresh: () => void;
 }
 
-export function MealSlot({ index, slot, recipes, taxonomy, sharedFor, busy, onToggle, onDetails, onRefresh }: Props) {
+export function MealSlot({ index, slot, recipes, taxonomy, sharedFor, onToggle, onDetails, onRefresh }: Props) {
   const headingId = `slot-${index + 1}-title`;
   const chosen = !!slot.selected_id;
   const cards = slot.candidate_ids.map((id) => recipes.get(id)).filter((r): r is Recipe => !!r);
   return (
-    <section className="slot" aria-labelledby={headingId} aria-busy={busy}>
+    <section className="slot" aria-labelledby={headingId}>
       <div className="slot__head">
         <div className="slot__titles">
           <h2 id={headingId} className="slot__title">{slotTitle(index)}</h2>
@@ -42,8 +40,7 @@ export function MealSlot({ index, slot, recipes, taxonomy, sharedFor, busy, onTo
         )}
       </div>
       <div className="slot__body">
-        {/* Remount after the loader so the new cards play the reveal. */}
-        <div className="slot__grid" key={busy ? 'busy' : 'idle'}>
+        <div className="slot__grid">
           {cards.map((r) => (
             <RecipeCard
               key={r.id}
@@ -61,7 +58,6 @@ export function MealSlot({ index, slot, recipes, taxonomy, sharedFor, busy, onTo
             </div>
           )}
         </div>
-        {busy && <SlotLoader label="Nieuwe gerechten zoeken" />}
       </div>
     </section>
   );

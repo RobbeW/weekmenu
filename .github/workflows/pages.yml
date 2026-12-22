@@ -42,6 +42,10 @@ jobs:
             console.error('::error::Personal recipes are present in the public catalogue.');
             process.exit(1);
           }
+          if (recipes.some(({ image }) => image?.local_path)) {
+            console.error('::error::The public catalogue refers to local recipe photos.');
+            process.exit(1);
+          }
           NODE
 
       - run: npm ci

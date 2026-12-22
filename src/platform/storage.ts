@@ -1,3 +1,4 @@
+import { currentGroceryKey } from '../domain/groceries';
 import { initializePlan, SLOT_IDS } from '../domain/plan';
 import { allocate, isEligible, type EngineContext } from '../domain/recommend';
 import type { PlanState, Slot } from '../domain/types';
@@ -80,6 +81,7 @@ export function loadPlan(adapter: StorageAdapter | null, ctx: EngineContext, cat
   const state: PlanState = {
     ...parsed,
     catalogue_version: catalogueVersion,
+    excluded_grocery_keys: [...new Set(parsed.excluded_grocery_keys.map(currentGroceryKey))],
     dismissed_ids: Array.isArray(parsed.dismissed_ids) ? parsed.dismissed_ids : [],
     slots: (refill.size ? allocate(slots, refill, ctx, parsed.seed) : slots) as PlanState['slots'],
   };

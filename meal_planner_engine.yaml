@@ -209,7 +209,7 @@ contracts:
       - range requires 0 < amount <= amount_max; preserve range through scaling.
       - to_taste and unspecified have null amounts; do not turn either into zero.
       - Do not discard unknown quantities; display them with distinct labels.
-      - Optional ingredients excluded by default; required seasonings remain in groceries.
+      - Optional ingredients excluded by default; required seasonings remain in groceries, except salt and black pepper.
       - Alternatives must be resolved at curation time or recipe is quarantined.
       - Package-based units cannot be converted without reviewed package net or drained quantity.
   ingredient_taxonomy:
@@ -246,7 +246,7 @@ contracts:
       assume live stock, round grocery totals into package counts or display unverified sizes.
   provenance:
     fields:
-      source_type: {enum: [owned, licensed, link_only, personal_adaptation]}
+      source_type: {enum: [owned, licensed, link_only, adaptation, personal_adaptation]}
       source_url: {type: 'https_url|null'}
       author: {type: 'string|null'}
       retrieved_at: {type: 'string|null'}
@@ -258,6 +258,8 @@ contracts:
     rule: >-
       Link-only records still require review of which structured facts may be stored
       and republished. A public URL or Schema.org markup is not a licence.
+      An adaptation keeps the ingredients as facts, has steps in our own words, credits
+      the author and source URL, and carries no source photo.
   image_asset:
     fields:
       local_path: {type: string}
@@ -507,8 +509,8 @@ quantity_and_grocery_engine:
     ranges: scale_both_bounds
     unknowns: remain_unknown
     rounding: >-
-      Never round intermediate quantities. Display up to three decimals for metric
-      quantities and familiar fractions for count units. Clearly identify approximation
+      Never round intermediate quantities. Display metric quantities as whole numbers
+      from 10 up and with one decimal below 10. Use familiar fractions for spoon and count units. Clearly identify approximation
       if a repeating rational needs display rounding; preserve exact stored total.
       Whole-item purchase rounding is not automatic. Do not rewrite instructions by
       blindly replacing numbers; cooking temperatures and timings remain unchanged.
@@ -522,10 +524,10 @@ quantity_and_grocery_engine:
     package_conversion: only_with_verified_amount_unit_and_basis
     note: Store basis separately from unit. Do not merge drained grams with net grams.
   aggregate:
-    key: 'ingredient_id + canonical_unit_or_dimension + basis'
+    key: 'ingredient_id + canonical_unit_or_dimension + basis (unspecified counts as as_sold)'
     algorithm:
       - Read only selected recipes and their committed serving amounts.
-      - Exclude optional lines, but retain required staples unless manually marked in house.
+      - Exclude optional lines, but retain required staples unless manually marked in house. Salt and black pepper never appear.
       - Scale each line exactly and normalize compatible units.
       - Group by stable ingredient ID and compatible quantity basis and dimension.
       - Sum exact quantities; if any range exists, sum lower and upper bounds separately.
@@ -773,7 +775,7 @@ verification:
     - {id: A13, area: quantities, scenario: 100–150 g scaled from four to six yields 150–225 g; unspecified stays unspecified.}
     - {id: A14, area: groceries, scenario: Synthetic three-recipe selection matches all nine expected grocery totals.}
     - {id: A15, area: groceries, scenario: Exclusion persists for surviving key and is pruned when key disappears.}
-    - {id: A16, area: groceries, scenario: Optional lines are excluded but required seasonings remain until manually excluded.}
+    - {id: A16, area: groceries, scenario: Optional lines are excluded but required seasonings remain until manually excluded; salt and black pepper never appear.}
     - {id: A17, area: storage, scenario: Reload restores valid choices and quantities; malformed storage recovers safely.}
     - {id: A18, area: storage, scenario: Changed recipe revision clears only affected selection with notice.}
     - {id: A19, area: storage, scenario: Storage denied or full permits in-memory operation with warning.}

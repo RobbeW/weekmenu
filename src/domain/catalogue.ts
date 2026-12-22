@@ -47,6 +47,8 @@ function validateRecipe(r: unknown, path: string, errors: ValidationError[], tax
   if (rec.provenance?.rights_status !== 'approved') errors.push({ path: `${path}.provenance`, message: 'rights not approved' });
   if (rec.provenance?.source_type === 'personal_adaptation' && rec.provenance.usage_scope !== 'personal')
     errors.push({ path: `${path}.provenance`, message: 'personal adaptations require personal scope' });
+  if (rec.provenance?.source_type === 'adaptation' && (!rec.provenance.source_url || !rec.provenance.author))
+    errors.push({ path: `${path}.provenance`, message: 'adaptations must credit an author and source URL' });
   if (rec.instruction_mode === 'inline' && (!Array.isArray(rec.instructions_nl) || rec.instructions_nl.length === 0))
     errors.push({ path: `${path}.instructions_nl`, message: 'inline instructions must be nonempty' });
   if (rec.instruction_mode === 'source_link_only' && (!rec.provenance?.source_url || rec.instructions_nl.length > 0))

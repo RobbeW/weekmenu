@@ -36,13 +36,27 @@ export function equals(a: Rational, b: Rational): boolean {
   return a.n === b.n && a.d === b.d;
 }
 
-/** nl-BE display: up to three decimals, decimal comma, and a flag when rounding was needed. */
+const FRACTIONS: [number, number, string][] = [
+  [1, 8, '⅛'], [1, 4, '¼'], [1, 3, '⅓'], [3, 8, '⅜'], [1, 2, '½'], [5, 8, '⅝'], [2, 3, '⅔'], [3, 4, '¾'], [7, 8, '⅞'],
+];
+
+const nl = (value: number, digits: number) => value.toLocaleString('nl-BE', { maximumFractionDigits: digits });
+
+/** Spoons and counts: whole numbers and kitchen fractions (1⅓). Anything else gets one decimal and an approximation flag. */
 export function formatRational(a: Rational): { text: string; approx: boolean } {
+  const whole = Math.floor(a.n / a.d);
+  const rest = a.n - whole * a.d;
+  if (rest === 0) return { text: nl(whole, 0), approx: false };
+  const fraction = FRACTIONS.find(([n, d]) => rest * d === n * a.d);
+  if (fraction) return { text: `${whole ? nl(whole, 0) : ''}${fraction[2]}`, approx: false };
   const value = toNumber(a);
-  const rounded = Math.round(value * 1000) / 1000;
-  const approx = Math.abs(rounded - value) > 1e-12;
-  return {
-    text: rounded.toLocaleString('nl-BE', { maximumFractionDigits: 3 }),
-    approx,
-  };
+  return { text: nl(value, value < 0.1 ? 2 : 1), approx: true };
+}
+
+/** Grams and millilitres: whole numbers from 10 up, one decimal below. The stored total stays exact. */
+export function formatMetric(a: Rational): { text: string; approx: boolean } {
+  const value = toNumber(a);
+  const scale = value >= 10 ? 1 : 10;
+  const rounded = Math.round(value * scale) / scale;
+  return { text: nl(rounded, 1), approx: Math.abs(rounded - value) > 1e-12 };
 }

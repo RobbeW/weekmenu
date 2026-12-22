@@ -42,6 +42,8 @@ export interface Recipe {
   protein_tags: string[];
   base_tags: string[];
   spice_level: 'mild' | 'moderate' | 'spicy' | 'unknown';
+  seasoning_tip?: string;
+  salt_tip?: string;
   reheatable: boolean | null;
   freezer_friendly: boolean | null;
   ingredients: IngredientLine[];
@@ -49,7 +51,7 @@ export interface Recipe {
   instruction_mode: 'inline' | 'source_link_only';
   image: { local_path: string | null; alt_nl: string; licence: string; attribution: string | null } | null;
   provenance: {
-    source_type: 'owned' | 'licensed' | 'link_only' | 'personal_adaptation';
+    source_type: 'owned' | 'licensed' | 'link_only' | 'adaptation' | 'personal_adaptation';
     source_url: string | null;
     author: string | null;
     rights_status: 'approved' | 'pending' | 'rejected';

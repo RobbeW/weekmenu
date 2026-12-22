@@ -4,6 +4,8 @@ import { GroceryList } from '../components/GroceryList';
 import { MealSlot } from '../components/MealSlot';
 import { RecipeDialog } from '../components/RecipeDialog';
 import { Sheet } from '../components/Sheet';
+import { Toast } from '../components/Toast';
+import { joinNl, slotTitle } from '../components/labels';
 import { serializeGroceries } from '../domain/export';
 import { groceryRows, reducePlan, SLOT_IDS } from '../domain/plan';
 import { sharedIngredients } from '../domain/recommend';
@@ -12,20 +14,27 @@ import { canNativeShare, copyGroceries, shareGroceries } from '../platform/share
 import { browserStorage, loadPlan, savePlan } from '../platform/storage';
 import { buildEngine } from './engine';
 
-const LOADER_MS = 450;
 const { ctx, catalogue } = buildEngine();
 const storage = browserStorage();
 const initial = loadPlan(storage, ctx, catalogue.catalogue_version, 1);
 
+/** A modal dialog makes the page behind it inert, so its messages have to appear inside the dialog. */
+type ToastHost = 'page' | 'recipe' | 'grocery';
+
 export function App() {
   const [plan, setPlan] = useState<PlanState>(initial.state);
-  const [notice, setNotice] = useState<string | null>(initial.notice);
-  const [toast, setToast] = useState('');
-  const [busy, setBusy] = useState<boolean[]>([false, false, false]);
+  const [notice, setNotice] = useState<string | null>(null);
+  useEffect(() => { setNotice(initial.notice); }, []);
+  const [toast, setToast] = useState<{ text: string; host: ToastHost }>({ text: '', host: 'page' });
+  const [announcement, setAnnouncement] = useState({ text: '', id: 0 });
   const [detail, setDetail] = useState<{ slot: number; id: string } | null>(null);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [groceryOpen, setGroceryOpen] = useState(false);
-  const [manualText, setManualText] = useState<string | null>(null);
+  // A new object per failed attempt, so a repeated attempt moves focus to the text again.
+  const [manualCopy, setManualCopy] = useState<{ text: string } | null>(null);
+  const toastHost = useRef<ToastHost>('page');
+  toastHost.current = detail ? 'recipe' : groceryOpen ? 'grocery' : 'page';
+  const toastFor = (host: ToastHost) => (toast.host === host ? toast.text : '');
   const planRef = useRef(plan);
   planRef.current = plan;
 
@@ -41,9 +50,16 @@ export function App() {
 
   const toastTimer = useRef<number>(0);
   const say = useCallback((msg: string) => {
-    setToast(msg);
+    setToast({ text: msg, host: toastHost.current });
     window.clearTimeout(toastTimer.current);
-    toastTimer.current = window.setTimeout(() => setToast(''), 4000);
+    toastTimer.current = window.setTimeout(() => setToast({ text: '', host: 'page' }), 4000);
+  }, []);
+
+  // Dishes change in place; tell screen readers. The short wait lets a closing dialog release the page first.
+  const announceTimer = useRef<number>(0);
+  const announce = useCallback((text: string) => {
+    window.clearTimeout(announceTimer.current);
+    announceTimer.current = window.setTimeout(() => setAnnouncement((a) => ({ text, id: a.id + 1 })), 100);
   }, []);
 
   const dispatch = useCallback(
@@ -55,33 +71,10 @@ export function App() {
       }
       planRef.current = r.value;
       setPlan(r.value);
-      setManualText(null);
+      setManualCopy(null);
       return true;
     },
     [say],
-  );
-
-  // Loader per slot with "latest wins": a refresh requested during a transition waits, intermediate ones are dropped.
-  const pending = useRef<(PlanAction | null)[]>([null, null, null]);
-  const running = useRef<boolean[]>([false, false, false]);
-  const runWithLoader = useCallback(
-    (slots: number[], action: PlanAction) => {
-      if (slots.some((i) => running.current[i])) {
-        slots.forEach((i) => (pending.current[i] = action));
-        return;
-      }
-      if (!dispatch(action)) return; // data changes at once; the loader only covers it
-      slots.forEach((i) => (running.current[i] = true));
-      setBusy((b) => b.map((v, i) => (slots.includes(i) ? true : v)));
-      window.setTimeout(() => {
-        slots.forEach((i) => (running.current[i] = false));
-        setBusy((b) => b.map((v, i) => (slots.includes(i) ? false : v)));
-        const next = slots.map((i) => pending.current[i]).find(Boolean);
-        slots.forEach((i) => (pending.current[i] = null));
-        if (next) runWithLoader(slots, next);
-      }, LOADER_MS);
-    },
-    [dispatch],
   );
 
   const selected = useMemo(
@@ -111,9 +104,24 @@ export function App() {
     );
   };
 
+  const resetWeek = (confirmed: boolean) => {
+    if (dispatch({ type: 'RESET_WEEK', confirmed })) announce('Nieuwe suggesties voor alle gerechten.');
+  };
+  const refreshSlot = (i: number) => {
+    if (!dispatch({ type: 'REFRESH_SLOT', slot_id: SLOT_IDS[i]! })) return;
+    const titles = planRef.current.slots[i]!.candidate_ids.map((id) => ctx.recipes.get(id)?.title_nl).filter((t): t is string => !!t);
+    announce(`${slotTitle(i)}: ${joinNl(titles)}.`);
+  };
+
   const newSuggestions = () => {
     if (plan.slots.some((s) => s.selected_id)) setConfirmOpen(true);
-    else runWithLoader([0, 1, 2], { type: 'RESET_WEEK', confirmed: false });
+    else resetWeek(false);
+  };
+
+  const dismissNotice = () => {
+    setNotice(null);
+    // The button disappears with the notice; continue at the first dish.
+    document.querySelector<HTMLElement>('#main button')?.focus();
   };
 
   const onShare = async () => {
@@ -125,9 +133,9 @@ export function App() {
   const onCopy = async () => {
     const r = await copyGroceries(exportText);
     if (r.kind === 'copied') {
-      setManualText(null);
+      setManualCopy(null);
       say('Boodschappenlijst gekopieerd');
-    } else setManualText(exportText);
+    } else setManualCopy({ text: exportText });
   };
 
   const detailRecipe = detail ? ctx.recipes.get(detail.id) ?? null : null;
@@ -139,7 +147,7 @@ export function App() {
     selectedCount,
     meals,
     shareSupported,
-    manualText,
+    manualCopy,
     onToggle: (key: string) => dispatch({ type: 'TOGGLE_IN_HOUSE', grocery_key: key }),
     onShare,
     onCopy,
@@ -162,15 +170,19 @@ export function App() {
         <div className="topbar__inner topbar__progress">
           <p className="progress__label" aria-live="polite">{selectedCount} van 3 gekozen</p>
           <div className="progress" aria-hidden="true">
-            <span className={`progress__fill progress__fill--${selectedCount % 2 ? 'odd' : 'even'}`} style={{ transform: `scaleX(${selectedCount / 3})` }} />
+            <span className="progress__fill" style={{ transform: `scaleX(${selectedCount / 3})` }} />
           </div>
         </div>
       </header>
 
+      <div role="status" aria-live="polite" className="visually-hidden">{notice}</div>
+      <div role="status" aria-live="polite" className="visually-hidden">
+        {announcement.text && <span key={announcement.id}>{announcement.text}</span>}
+      </div>
       {notice && (
-        <div className="notice" role="status">
+        <div className="notice">
           <p>{notice}</p>
-          <button type="button" className="btn btn--ghost btn--sm" onClick={() => setNotice(null)}>Oké</button>
+          <button type="button" className="btn btn--ghost btn--sm" onClick={dismissNotice}>Oké</button>
         </div>
       )}
 
@@ -184,10 +196,9 @@ export function App() {
               recipes={ctx.recipes}
               taxonomy={ctx.taxonomy}
               sharedFor={sharedFor}
-              busy={busy[i]!}
               onToggle={(id) => toggle(i, id)}
               onDetails={(id) => setDetail({ slot: i, id })}
-              onRefresh={() => runWithLoader([i], { type: 'REFRESH_SLOT', slot_id: SLOT_IDS[i]! })}
+              onRefresh={() => refreshSlot(i)}
             />
           ))}
         </div>
@@ -209,7 +220,7 @@ export function App() {
         </button>
       </div>
 
-      <Sheet open={groceryOpen} onClose={() => setGroceryOpen(false)} labelledBy="sheet-grocery-title">
+      <Sheet open={groceryOpen} onClose={() => setGroceryOpen(false)} labelledBy="sheet-grocery-title" toast={toastFor('grocery')}>
         <div className="sheet-body">
           <h2 id="sheet-grocery-title" className="sheet-title">Boodschappenlijst</h2>
           <p className="sheet-subtitle">{selectedCount} {selectedCount === 1 ? 'gerecht' : 'gerechten'} · Colruyt</p>
@@ -226,6 +237,7 @@ export function App() {
         shared={detailRecipe && detail ? sharedFor(detailRecipe, detail.slot) : []}
         taxonomy={ctx.taxonomy}
         profile={ctx.profile}
+        toast={toastFor('recipe')}
         onClose={() => setDetail(null)}
         onSelect={(servings) => {
           if (detail && dispatch({ type: 'SELECT', slot_id: SLOT_IDS[detail.slot]!, recipe_id: detail.id, servings })) setDetail(null);
@@ -246,7 +258,7 @@ export function App() {
               className="btn btn--primary"
               onClick={() => {
                 setConfirmOpen(false);
-                runWithLoader([0, 1, 2], { type: 'RESET_WEEK', confirmed: true });
+                resetWeek(true);
               }}
             >
               Vernieuwen
@@ -255,9 +267,7 @@ export function App() {
         </div>
       </Sheet>
 
-      <div className="toast-region" role="status" aria-live="polite">
-        {toast && <p className="toast">{toast}</p>}
-      </div>
+      <Toast message={toastFor('page')} />
     </>
   );
 }

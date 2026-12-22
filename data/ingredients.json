@@ -24,7 +24,7 @@
     },
     {
       "id": "feta",
-      "name_nl": "feta",
+      "name_nl": "witte kaas met vegetarisch stremsel",
       "group": "chilled",
       "match_weight": 2,
       "color": "#F4F1E8"
@@ -94,7 +94,7 @@
     },
     {
       "id": "noodles",
-      "name_nl": "noedels",
+      "name_nl": "noedels zonder ei",
       "group": "dry",
       "match_weight": 1,
       "color": "#E8CF8E"
@@ -185,7 +185,7 @@
     },
     {
       "id": "harissa",
-      "name_nl": "harissa",
+      "name_nl": "milde vegan harissa",
       "group": "spices_sauces",
       "match_weight": 1,
       "color": "#A8321F"
@@ -203,6 +203,1080 @@
       "group": "spices_sauces",
       "match_weight": 0,
       "color": "#3A3330"
+    },
+    {
+      "id": "aubergine",
+      "name_nl": "aubergine",
+      "group": "produce",
+      "match_weight": 3
+    },
+    {
+      "id": "red_onion",
+      "name_nl": "rode ui",
+      "group": "produce",
+      "match_weight": 3
+    },
+    {
+      "id": "ground_cumin",
+      "name_nl": "gemalen komijn",
+      "group": "spices_sauces",
+      "match_weight": 1
+    },
+    {
+      "id": "zaatar",
+      "name_nl": "za’atar",
+      "group": "spices_sauces",
+      "match_weight": 1
+    },
+    {
+      "id": "salt",
+      "name_nl": "zout",
+      "group": "spices_sauces",
+      "match_weight": 0
+    },
+    {
+      "id": "honey",
+      "name_nl": "honing",
+      "group": "spices_sauces",
+      "match_weight": 1
+    },
+    {
+      "id": "lemon",
+      "name_nl": "biocitroen",
+      "group": "produce",
+      "match_weight": 2
+    },
+    {
+      "id": "chili_flakes",
+      "name_nl": "chilivlokken",
+      "group": "spices_sauces",
+      "match_weight": 1
+    },
+    {
+      "id": "nuts",
+      "name_nl": "noten",
+      "group": "dry",
+      "match_weight": 1
+    },
+    {
+      "id": "garlic",
+      "name_nl": "knoflook",
+      "group": "produce",
+      "match_weight": 2
+    },
+    {
+      "id": "panko",
+      "name_nl": "panko",
+      "group": "dry",
+      "match_weight": 1
+    },
+    {
+      "id": "lettuce",
+      "name_nl": "groene sla",
+      "group": "produce",
+      "match_weight": 3
+    },
+    {
+      "id": "vinegar",
+      "name_nl": "azijn",
+      "group": "spices_sauces",
+      "match_weight": 1
+    },
+    {
+      "id": "toast_bread",
+      "name_nl": "toast",
+      "group": "dry",
+      "match_weight": 1
+    },
+    {
+      "id": "yellow_onion",
+      "name_nl": "gele ui",
+      "group": "produce",
+      "match_weight": 3
+    },
+    {
+      "id": "sun_dried_tomatoes",
+      "name_nl": "(half)zongedroogde tomaten op olie",
+      "group": "spices_sauces",
+      "match_weight": 1
+    },
+    {
+      "id": "italian_herbs",
+      "name_nl": "Italiaanse kruidenmix",
+      "group": "spices_sauces",
+      "match_weight": 1
+    },
+    {
+      "id": "cayenne",
+      "name_nl": "cayennepeper",
+      "group": "spices_sauces",
+      "match_weight": 1
+    },
+    {
+      "id": "vegetarian_tortelloni",
+      "name_nl": "vegetarische tortelloni",
+      "group": "chilled",
+      "match_weight": 2
+    },
+    {
+      "id": "white_beans_canned",
+      "name_nl": "witte bonen",
+      "group": "dry",
+      "match_weight": 1
+    },
+    {
+      "id": "olives",
+      "name_nl": "ontpitte olijven",
+      "group": "spices_sauces",
+      "match_weight": 2
+    },
+    {
+      "id": "basil",
+      "name_nl": "vers basilicum",
+      "group": "produce",
+      "match_weight": 2
+    },
+    {
+      "id": "mozzarella",
+      "name_nl": "mozzarella met vegetarisch stremsel (of plantaardig)",
+      "group": "chilled",
+      "match_weight": 2
+    },
+    {
+      "id": "pine_or_sunflower_seeds",
+      "name_nl": "pijnboom- of zonnebloempitten",
+      "group": "dry",
+      "match_weight": 1
+    },
+    {
+      "id": "dried_thyme",
+      "name_nl": "gedroogde tijm",
+      "group": "spices_sauces",
+      "match_weight": 1
+    },
+    {
+      "id": "orzo",
+      "name_nl": "orzo",
+      "group": "dry",
+      "match_weight": 2
+    },
+    {
+      "id": "vegetable_stock",
+      "name_nl": "vegetarische groentebouillon",
+      "group": "spices_sauces",
+      "match_weight": 1
+    },
+    {
+      "id": "herb_cream_cheese",
+      "name_nl": "vegetarische of plantaardige kruidenkaas",
+      "group": "chilled",
+      "match_weight": 2
+    },
+    {
+      "id": "cooking_oil",
+      "name_nl": "olie",
+      "group": "spices_sauces",
+      "match_weight": 0
+    },
+    {
+      "id": "ginger",
+      "name_nl": "gember",
+      "group": "produce",
+      "match_weight": 1
+    },
+    {
+      "id": "sesame_oil",
+      "name_nl": "sesamolie",
+      "group": "spices_sauces",
+      "match_weight": 1
+    },
+    {
+      "id": "hoisin_sauce",
+      "name_nl": "vegan hoisinsaus",
+      "group": "spices_sauces",
+      "match_weight": 1
+    },
+    {
+      "id": "sriracha",
+      "name_nl": "vegan sriracha",
+      "group": "spices_sauces",
+      "match_weight": 1
+    },
+    {
+      "id": "tofu",
+      "name_nl": "tofu",
+      "group": "chilled",
+      "match_weight": 2
+    },
+    {
+      "id": "pak_choi",
+      "name_nl": "paksoi",
+      "group": "produce",
+      "match_weight": 3
+    },
+    {
+      "id": "spring_onion",
+      "name_nl": "bosuitjes",
+      "group": "produce",
+      "match_weight": 3
+    },
+    {
+      "id": "red_chili",
+      "name_nl": "rode peper",
+      "group": "produce",
+      "match_weight": 1
+    },
+    {
+      "id": "soy_yogurt",
+      "name_nl": "ongezoete sojayoghurt",
+      "group": "chilled",
+      "match_weight": 1
+    },
+    {
+      "id": "vegan_meatballs",
+      "name_nl": "vegan gehaktballetjes",
+      "group": "chilled",
+      "match_weight": 2
+    },
+    {
+      "id": "pumpkin",
+      "name_nl": "pompoen",
+      "group": "produce",
+      "match_weight": 3
+    },
+    {
+      "id": "chives",
+      "name_nl": "bieslook",
+      "group": "produce",
+      "match_weight": 1
+    },
+    {
+      "id": "ricotta",
+      "name_nl": "ricotta geschikt voor vegetariërs",
+      "group": "chilled",
+      "match_weight": 2
+    },
+    {
+      "id": "vegetarian_melting_cheese",
+      "name_nl": "geraspte kaas met vegetarisch stremsel",
+      "group": "chilled",
+      "match_weight": 2
+    },
+    {
+      "id": "savory_pastry",
+      "name_nl": "vegetarisch hartig taartdeeg",
+      "group": "chilled",
+      "match_weight": 1
+    },
+    {
+      "id": "egg",
+      "name_nl": "ei",
+      "group": "chilled",
+      "match_weight": 2
+    },
+    {
+      "id": "dried_basil",
+      "name_nl": "gedroogd basilicum",
+      "group": "spices_sauces",
+      "match_weight": 1
+    },
+    {
+      "id": "onion_chutney",
+      "name_nl": "uienchutney",
+      "group": "spices_sauces",
+      "match_weight": 1
+    },
+    {
+      "id": "pecans",
+      "name_nl": "pecannoten",
+      "group": "dry",
+      "match_weight": 1
+    },
+    {
+      "id": "light_soy_sauce",
+      "name_nl": "lichte sojasaus",
+      "group": "spices_sauces",
+      "match_weight": 1
+    },
+    {
+      "id": "rice_vinegar",
+      "name_nl": "rijstazijn",
+      "group": "spices_sauces",
+      "match_weight": 1
+    },
+    {
+      "id": "maple_syrup",
+      "name_nl": "ahornsiroop",
+      "group": "spices_sauces",
+      "match_weight": 1
+    },
+    {
+      "id": "cucumber",
+      "name_nl": "komkommer",
+      "group": "produce",
+      "match_weight": 3
+    },
+    {
+      "id": "sugar",
+      "name_nl": "suiker",
+      "group": "spices_sauces",
+      "match_weight": 0
+    },
+    {
+      "id": "sunflower_oil",
+      "name_nl": "zonnebloemolie",
+      "group": "spices_sauces",
+      "match_weight": 1
+    },
+    {
+      "id": "lime",
+      "name_nl": "limoen",
+      "group": "produce",
+      "match_weight": 2
+    },
+    {
+      "id": "peanut_butter",
+      "name_nl": "pindakaas met stukjes",
+      "group": "spices_sauces",
+      "match_weight": 1
+    },
+    {
+      "id": "sambal_badjak",
+      "name_nl": "vegan sambal badjak (zonder garnalenpasta)",
+      "group": "spices_sauces",
+      "match_weight": 1
+    },
+    {
+      "id": "ketjap_manis",
+      "name_nl": "vegan ketjap manis",
+      "group": "spices_sauces",
+      "match_weight": 1
+    },
+    {
+      "id": "chili_oil",
+      "name_nl": "vegan krokante chili-olie",
+      "group": "spices_sauces",
+      "match_weight": 1
+    },
+    {
+      "id": "bell_pepper_red",
+      "name_nl": "rode paprika",
+      "group": "produce",
+      "match_weight": 3
+    },
+    {
+      "id": "provencal_herbs",
+      "name_nl": "Provençaalse kruiden",
+      "group": "spices_sauces",
+      "match_weight": 1
+    },
+    {
+      "id": "tomato_paste",
+      "name_nl": "tomatenpuree",
+      "group": "dry",
+      "match_weight": 2
+    },
+    {
+      "id": "short_pasta",
+      "name_nl": "korte pasta",
+      "group": "dry",
+      "match_weight": 2
+    },
+    {
+      "id": "whole_milk",
+      "name_nl": "volle (plantaardige) melk",
+      "group": "chilled",
+      "match_weight": 1
+    },
+    {
+      "id": "arugula",
+      "name_nl": "rucola",
+      "group": "produce",
+      "match_weight": 3
+    },
+    {
+      "id": "endive",
+      "name_nl": "witloof",
+      "group": "produce",
+      "match_weight": 3
+    },
+    {
+      "id": "parsnip",
+      "name_nl": "pastinaak",
+      "group": "produce",
+      "match_weight": 3
+    },
+    {
+      "id": "pear",
+      "name_nl": "peer",
+      "group": "produce",
+      "match_weight": 3
+    },
+    {
+      "id": "dried_rosemary",
+      "name_nl": "rozemarijn",
+      "group": "spices_sauces",
+      "match_weight": 1
+    },
+    {
+      "id": "hazelnuts",
+      "name_nl": "hazelnoten",
+      "group": "dry",
+      "match_weight": 1
+    },
+    {
+      "id": "flat_parsley",
+      "name_nl": "platte peterselie",
+      "group": "produce",
+      "match_weight": 2
+    },
+    {
+      "id": "pine_nuts",
+      "name_nl": "pijnboompitten",
+      "group": "dry",
+      "match_weight": 1
+    },
+    {
+      "id": "white_onion",
+      "name_nl": "witte ui",
+      "group": "produce",
+      "match_weight": 3
+    },
+    {
+      "id": "artichoke_hearts",
+      "name_nl": "artisjokharten",
+      "group": "dry",
+      "match_weight": 2
+    },
+    {
+      "id": "white_asparagus",
+      "name_nl": "witte asperges",
+      "group": "produce",
+      "match_weight": 3
+    },
+    {
+      "id": "vegetarian_mushroom_pasta",
+      "name_nl": "gevulde pasta met champignons (vegetarisch)",
+      "group": "chilled",
+      "match_weight": 2
+    },
+    {
+      "id": "plain_cream_cheese_vegetarian",
+      "name_nl": "naturel roomkaas (vegetarisch)",
+      "group": "chilled",
+      "match_weight": 2
+    },
+    {
+      "id": "lentils_canned",
+      "name_nl": "linzen in blik of bokaal",
+      "group": "dry",
+      "match_weight": 2
+    },
+    {
+      "id": "tomato_polpa",
+      "name_nl": "tomatenpolpa in blik",
+      "group": "dry",
+      "match_weight": 1
+    },
+    {
+      "id": "ground_cinnamon",
+      "name_nl": "gemalen kaneel",
+      "group": "spices_sauces",
+      "match_weight": 1
+    },
+    {
+      "id": "smoked_paprika",
+      "name_nl": "gerookt paprikapoeder",
+      "group": "spices_sauces",
+      "match_weight": 1
+    },
+    {
+      "id": "whole_wheat_flour",
+      "name_nl": "volkorentarwemeel",
+      "group": "dry",
+      "match_weight": 1
+    },
+    {
+      "id": "semi_skimmed_milk",
+      "name_nl": "halfvolle melk",
+      "group": "chilled",
+      "match_weight": 1
+    },
+    {
+      "id": "nutmeg",
+      "name_nl": "gemalen nootmuskaat",
+      "group": "spices_sauces",
+      "match_weight": 1
+    },
+    {
+      "id": "peanut_oil",
+      "name_nl": "arachideolie",
+      "group": "spices_sauces",
+      "match_weight": 1
+    },
+    {
+      "id": "green_beans",
+      "name_nl": "prinsessenboontjes",
+      "group": "produce",
+      "match_weight": 3
+    },
+    {
+      "id": "white_cabbage",
+      "name_nl": "biologische witte kool",
+      "group": "produce",
+      "match_weight": 3
+    },
+    {
+      "id": "soy_milk",
+      "name_nl": "sojadrink",
+      "group": "chilled",
+      "match_weight": 1
+    },
+    {
+      "id": "broccoli",
+      "name_nl": "broccoli",
+      "group": "produce",
+      "match_weight": 3
+    },
+    {
+      "id": "vegetarian_goat_cheese",
+      "name_nl": "geitenkaas met vegetarisch stremsel",
+      "group": "chilled",
+      "match_weight": 2
+    },
+    {
+      "id": "balsamic_vinegar",
+      "name_nl": "balsamicoazijn",
+      "group": "spices_sauces",
+      "match_weight": 1
+    },
+    {
+      "id": "pearl_couscous",
+      "name_nl": "volkorenparelcouscous",
+      "group": "dry",
+      "match_weight": 2
+    },
+    {
+      "id": "harissa_spice_mix",
+      "name_nl": "harissa kruidenmix",
+      "group": "spices_sauces",
+      "match_weight": 1
+    },
+    {
+      "id": "pointed_cabbage",
+      "name_nl": "spitskool",
+      "group": "produce",
+      "match_weight": 3
+    },
+    {
+      "id": "mint",
+      "name_nl": "verse munt",
+      "group": "produce",
+      "match_weight": 1
+    },
+    {
+      "id": "vegetarian_cottage_cheese",
+      "name_nl": "cottagecheese geschikt voor vegetariërs",
+      "group": "chilled",
+      "match_weight": 2
+    },
+    {
+      "id": "pumpkin_steam_vegetables",
+      "name_nl": "pompoenblokjes zonder verpakking (stoomgroente)",
+      "group": "produce",
+      "match_weight": 3
+    },
+    {
+      "id": "naan",
+      "name_nl": "naanbrood knoflook en koriander",
+      "group": "dry",
+      "match_weight": 2
+    },
+    {
+      "id": "greek_yogurt",
+      "name_nl": "yoghurt Griekse stijl 10%",
+      "group": "chilled",
+      "match_weight": 1
+    },
+    {
+      "id": "wok_oil",
+      "name_nl": "wokolie",
+      "group": "spices_sauces",
+      "match_weight": 1
+    },
+    {
+      "id": "sweet_chili_sauce",
+      "name_nl": "zoete chilisaus",
+      "group": "spices_sauces",
+      "match_weight": 1
+    },
+    {
+      "id": "cashews",
+      "name_nl": "ongezouten cashewnoten",
+      "group": "dry",
+      "match_weight": 1
+    },
+    {
+      "id": "white_wine_vinegar",
+      "name_nl": "wittewijnazijn",
+      "group": "spices_sauces",
+      "match_weight": 1
+    },
+    {
+      "id": "tahini",
+      "name_nl": "tahina",
+      "group": "spices_sauces",
+      "match_weight": 1
+    },
+    {
+      "id": "udon_noodles",
+      "name_nl": "udon noedels",
+      "group": "dry",
+      "match_weight": 2
+    },
+    {
+      "id": "bean_sprouts",
+      "name_nl": "sojascheuten",
+      "group": "produce",
+      "match_weight": 3
+    },
+    {
+      "id": "leek",
+      "name_nl": "prei",
+      "group": "produce",
+      "match_weight": 3
+    },
+    {
+      "id": "skimmed_milk",
+      "name_nl": "magere melk",
+      "group": "chilled",
+      "match_weight": 1
+    },
+    {
+      "id": "fresh_wholegrain_lasagne",
+      "name_nl": "verse volkoren lasagnevellen",
+      "group": "chilled",
+      "match_weight": 2
+    },
+    {
+      "id": "kidney_beans_canned",
+      "name_nl": "kidneybonen",
+      "group": "dry",
+      "match_weight": 1
+    },
+    {
+      "id": "wok_vegetables",
+      "name_nl": "wokgroenten",
+      "group": "chilled",
+      "match_weight": 1
+    },
+    {
+      "id": "sour_cream",
+      "name_nl": "vegetarische zure room",
+      "group": "chilled",
+      "match_weight": 1
+    },
+    {
+      "id": "tortilla_chips",
+      "name_nl": "tortillachips",
+      "group": "dry",
+      "match_weight": 1
+    },
+    {
+      "id": "chinese_wok_mix",
+      "name_nl": "Chinese roerbakmix",
+      "group": "chilled",
+      "match_weight": 1
+    },
+    {
+      "id": "ginger_syrup",
+      "name_nl": "gembersiroop",
+      "group": "spices_sauces",
+      "match_weight": 1
+    },
+    {
+      "id": "black_bean_sauce",
+      "name_nl": "vegetarische zwarte bonensaus",
+      "group": "spices_sauces",
+      "match_weight": 1
+    },
+    {
+      "id": "snow_peas",
+      "name_nl": "verse peultjes",
+      "group": "produce",
+      "match_weight": 3
+    },
+    {
+      "id": "ginger_garlic_wok_sauce",
+      "name_nl": "vegetarische woksaus gember-knoflook",
+      "group": "spices_sauces",
+      "match_weight": 1
+    },
+    {
+      "id": "baby_corn",
+      "name_nl": "minimaïs",
+      "group": "produce",
+      "match_weight": 2
+    },
+    {
+      "id": "garden_peas",
+      "name_nl": "diepvrieserwtjes",
+      "group": "dry",
+      "match_weight": 2
+    },
+    {
+      "id": "coriander_leaf",
+      "name_nl": "verse koriander",
+      "group": "produce",
+      "match_weight": 2
+    },
+    {
+      "id": "oyster_mushrooms",
+      "name_nl": "oesterzwammen",
+      "group": "produce",
+      "match_weight": 3
+    },
+    {
+      "id": "shiitake",
+      "name_nl": "shiitake",
+      "group": "produce",
+      "match_weight": 3
+    },
+    {
+      "id": "roasted_peanuts",
+      "name_nl": "geroosterde pindanoten",
+      "group": "dry",
+      "match_weight": 1
+    },
+    {
+      "id": "bell_pepper_yellow",
+      "name_nl": "gele paprika",
+      "group": "produce",
+      "match_weight": 3
+    },
+    {
+      "id": "plant_chicken",
+      "name_nl": "plantaardige kipstukjes",
+      "group": "chilled",
+      "match_weight": 2
+    },
+    {
+      "id": "chicken_style_seasoning",
+      "name_nl": "vegetarische kipkruiden",
+      "group": "spices_sauces",
+      "match_weight": 1
+    },
+    {
+      "id": "salted_cashews",
+      "name_nl": "geroosterde gezouten cashewnoten",
+      "group": "dry",
+      "match_weight": 1
+    },
+    {
+      "id": "pineapple_canned",
+      "name_nl": "ananas op eigen sap",
+      "group": "dry",
+      "match_weight": 1
+    },
+    {
+      "id": "ketchup",
+      "name_nl": "tomatenketchup",
+      "group": "spices_sauces",
+      "match_weight": 1
+    },
+    {
+      "id": "rice_oil",
+      "name_nl": "rijstolie",
+      "group": "spices_sauces",
+      "match_weight": 0
+    },
+    {
+      "id": "lemon_thyme",
+      "name_nl": "citroentijm",
+      "group": "produce",
+      "match_weight": 1
+    },
+    {
+      "id": "fresh_rosemary",
+      "name_nl": "verse rozemarijn",
+      "group": "produce",
+      "match_weight": 1
+    },
+    {
+      "id": "walnuts",
+      "name_nl": "walnoten",
+      "group": "dry",
+      "match_weight": 1
+    },
+    {
+      "id": "oat_cream",
+      "name_nl": "haverroom",
+      "group": "chilled",
+      "match_weight": 1
+    },
+    {
+      "id": "wine_vinegar",
+      "name_nl": "wijnazijn",
+      "group": "spices_sauces",
+      "match_weight": 0
+    },
+    {
+      "id": "brussels_sprouts",
+      "name_nl": "spruitjes",
+      "group": "produce",
+      "match_weight": 3
+    },
+    {
+      "id": "dried_oregano",
+      "name_nl": "gedroogde oregano",
+      "group": "spices_sauces",
+      "match_weight": 1
+    },
+    {
+      "id": "cherry_tomatoes_canned",
+      "name_nl": "kerstomaten in blik",
+      "group": "dry",
+      "match_weight": 2
+    },
+    {
+      "id": "mustard",
+      "name_nl": "mosterd",
+      "group": "spices_sauces",
+      "match_weight": 1
+    },
+    {
+      "id": "paprika_powder",
+      "name_nl": "paprikapoeder",
+      "group": "spices_sauces",
+      "match_weight": 1
+    },
+    {
+      "id": "seitan",
+      "name_nl": "seitansteak of grove seitanbrokken",
+      "group": "chilled",
+      "match_weight": 2
+    },
+    {
+      "id": "fresh_thyme",
+      "name_nl": "verse tijm",
+      "group": "produce",
+      "match_weight": 1
+    },
+    {
+      "id": "bay_leaf",
+      "name_nl": "laurierblad",
+      "group": "spices_sauces",
+      "match_weight": 1
+    },
+    {
+      "id": "dried_prunes",
+      "name_nl": "gedroogde ontpitte pruimen",
+      "group": "dry",
+      "match_weight": 1
+    },
+    {
+      "id": "cornstarch",
+      "name_nl": "maïszetmeel",
+      "group": "dry",
+      "match_weight": 0
+    },
+    {
+      "id": "potato_croquettes",
+      "name_nl": "vegan aardappelkroketten",
+      "group": "chilled",
+      "match_weight": 2
+    },
+    {
+      "id": "turmeric",
+      "name_nl": "kurkuma",
+      "group": "spices_sauces",
+      "match_weight": 1
+    },
+    {
+      "id": "sesame_seeds",
+      "name_nl": "sesamzaad",
+      "group": "dry",
+      "match_weight": 1
+    },
+    {
+      "id": "tempeh",
+      "name_nl": "tempeh",
+      "group": "chilled",
+      "match_weight": 3
+    },
+    {
+      "id": "sajoer_paste_vegan",
+      "name_nl": "vegan sajoerboemboe voor boontjes",
+      "group": "spices_sauces",
+      "match_weight": 1
+    },
+    {
+      "id": "wok_cabbage_sugar_snap_mix",
+      "name_nl": "wokgroenten met kool en sugarsnaps",
+      "group": "produce",
+      "match_weight": 2
+    },
+    {
+      "id": "tempeh_gochujang",
+      "name_nl": "tempeh met gochujang",
+      "group": "chilled",
+      "match_weight": 3
+    },
+    {
+      "id": "japchae_paste_vegan",
+      "name_nl": "vegan japchae-kruidenpasta",
+      "group": "spices_sauces",
+      "match_weight": 1
+    },
+    {
+      "id": "pandan_rice",
+      "name_nl": "pandanrijst",
+      "group": "dry",
+      "match_weight": 2
+    },
+    {
+      "id": "wild_rice_mix",
+      "name_nl": "witte en wilde rijst",
+      "group": "dry",
+      "match_weight": 2
+    },
+    {
+      "id": "rice_noodles",
+      "name_nl": "rijstnoedels",
+      "group": "dry",
+      "match_weight": 2
+    },
+    {
+      "id": "vegetarian_goat_cheese_soft",
+      "name_nl": "zachte geitenkaas met vegetarisch stremsel",
+      "group": "chilled",
+      "match_weight": 2
+    },
+    {
+      "id": "vegetarian_hard_cheese",
+      "name_nl": "vegetarische harde raspkaas",
+      "group": "chilled",
+      "match_weight": 2
+    },
+    {
+      "id": "lasagne_sheets",
+      "name_nl": "volkoren lasagnevellen",
+      "group": "dry",
+      "match_weight": 1
+    },
+    {
+      "id": "sage",
+      "name_nl": "salieblaadjes",
+      "group": "produce",
+      "match_weight": 3
+    },
+    {
+      "id": "celeriac_frozen",
+      "name_nl": "diepgevroren knolselderblokjes",
+      "group": "chilled",
+      "match_weight": 2
+    },
+    {
+      "id": "shallots",
+      "name_nl": "sjalot",
+      "group": "produce",
+      "match_weight": 3
+    },
+    {
+      "id": "vegan_minced_meat",
+      "name_nl": "plantaardig rulgehakt",
+      "group": "chilled",
+      "match_weight": 2
+    },
+    {
+      "id": "kale",
+      "name_nl": "boerenkool",
+      "group": "produce",
+      "match_weight": 3
+    },
+    {
+      "id": "sun_dried_tomatoes_dry",
+      "name_nl": "zongedroogde tomaten zonder olie",
+      "group": "dry",
+      "match_weight": 1
+    },
+    {
+      "id": "soy_cream",
+      "name_nl": "lichte sojaroom",
+      "group": "chilled",
+      "match_weight": 2
+    },
+    {
+      "id": "cooking_cream",
+      "name_nl": "(plantaardige) room",
+      "group": "chilled",
+      "match_weight": 2
+    },
+    {
+      "id": "bread",
+      "name_nl": "brood",
+      "group": "dry",
+      "match_weight": 1
+    },
+    {
+      "id": "hot_paprika",
+      "name_nl": "pikant paprikapoeder",
+      "group": "spices_sauces",
+      "match_weight": 1
+    },
+    {
+      "id": "smoked_tofu",
+      "name_nl": "gerookte tofu",
+      "group": "chilled",
+      "match_weight": 3
+    },
+    {
+      "id": "spiced_tofu_strips",
+      "name_nl": "gekruide tofureepjes",
+      "group": "chilled",
+      "match_weight": 3
+    },
+    {
+      "id": "whole_nutmeg",
+      "name_nl": "hele muskaatnoot",
+      "group": "spices_sauces",
+      "match_weight": 1
+    },
+    {
+      "id": "bell_pepper_green",
+      "name_nl": "groene paprika",
+      "group": "produce",
+      "match_weight": 3
+    },
+    {
+      "id": "red_wine_vinegar",
+      "name_nl": "rodewijnazijn",
+      "group": "spices_sauces",
+      "match_weight": 0
+    },
+    {
+      "id": "vegan_sausages",
+      "name_nl": "vegan worstjes",
+      "group": "chilled",
+      "match_weight": 2
+    },
+    {
+      "id": "tap_water",
+      "name_nl": "water",
+      "group": "other",
+      "match_weight": 0
+    },
+    {
+      "id": "rice_cooking_liquid",
+      "name_nl": "rijstkookvocht",
+      "group": "other",
+      "match_weight": 0
+    },
+    {
+      "id": "sun_dried_tomato_oil",
+      "name_nl": "olie uit het tomatenpotje",
+      "group": "other",
+      "match_weight": 0
     }
   ]
 }

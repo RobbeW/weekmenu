@@ -32,6 +32,8 @@ export function serializeRecipe(recipe: Recipe, servings: number, taxonomy: Map<
 
   if (recipe.instructions_nl.length) {
     parts.push('', 'Bereiding');
+    if (recipe.seasoning_tip) parts.push(`Extra pit · ${recipe.seasoning_tip}`);
+    if (recipe.salt_tip) parts.push(`Peper en zout · ${recipe.salt_tip}`);
     recipe.instructions_nl.forEach((step, index) => parts.push(`${index + 1}. ${step}`));
   }
   const { author, source_url } = recipe.provenance;

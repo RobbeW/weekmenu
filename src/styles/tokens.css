@@ -47,6 +47,13 @@
   --motion-fast: 150ms;
   --motion-medium: 260ms;
   --motion-slow: 520ms;
+  --motion-exit: 150ms;
+  --motion-stagger: 40ms;
+  --motion-feedback-delay: 300ms;
+  --motion-feedback-min: 500ms;
+  --motion-press-scale: 0.97;
+  --motion-press-scale-icon: 0.95;
+  --motion-distance: 8px;
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 

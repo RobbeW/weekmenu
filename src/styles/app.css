@@ -12,6 +12,7 @@ body {
   letter-spacing: 0.1px;
 }
 h1, h2, h3, p, ul, ol { margin: 0; }
+h1, h2, h3 { text-wrap: balance; }
 ul, ol { padding: 0; list-style: none; }
 button, textarea { font: inherit; color: inherit; }
 
@@ -35,7 +36,7 @@ button, textarea { font: inherit; color: inherit; }
   left: var(--space-4);
   top: var(--space-2);
   z-index: 50;
-  padding: 10px 16px;
+  padding: 12px 16px;
   background: var(--primary);
   color: var(--on-primary);
   border-radius: var(--radius-md);
@@ -63,15 +64,16 @@ button, textarea { font: inherit; color: inherit; }
   cursor: pointer;
   transition: transform var(--motion-fast) var(--ease-standard);
 }
-.btn:disabled { cursor: not-allowed; opacity: 0.45; }
+.btn:disabled,
+.btn[aria-disabled='true'] { cursor: not-allowed; opacity: 0.45; }
 .btn--sm { min-height: var(--tap); padding: 0 var(--space-3); font-size: 13px; }
 .btn--block { width: 100%; }
 .btn--primary { background: var(--primary); color: var(--on-primary); }
-.btn--primary:not(:disabled):hover { background: var(--primary-hover); }
+
 .btn--secondary { background: var(--surface); color: var(--primary); border-color: var(--border); }
-.btn--secondary:not(:disabled):hover { border-color: var(--primary); }
+
 .btn--ghost { color: var(--primary); }
-.btn--ghost:not(:disabled):hover { background: var(--surface-mid); }
+
 .btn--outline { border-color: var(--border); background: var(--surface); }
 .btn--icon { width: var(--tap); padding: 0; }
 /* Pressed/current: flat fill plus a straight indicator bar inset from the corners. */
@@ -83,9 +85,17 @@ button, textarea { font: inherit; color: inherit; }
   height: 2px;
   background: var(--primary);
 }
-@media (hover: hover) {
-  .btn:not(:disabled):hover { transform: translateY(-1px); }
+@media (hover: hover) and (pointer: fine) {
+  .btn--primary:not(:disabled, [aria-disabled='true']):hover { background: var(--primary-hover); }
+  .btn--secondary:not(:disabled, [aria-disabled='true']):hover { border-color: var(--primary); }
+  .btn--ghost:not(:disabled, [aria-disabled='true']):hover { background: var(--surface-mid); }
+  .grocery-row__toggle:hover { background: var(--surface-low); }
+  .btn:not(:disabled, [aria-disabled='true']):hover { transform: translateY(-1px); }
 }
+
+.btn:not(:disabled, [aria-disabled='true']):active { transform: scale(var(--motion-press-scale)); background-color: var(--surface-high); color: var(--primary); }
+.btn--icon:not(:disabled, [aria-disabled='true']):active { transform: scale(var(--motion-press-scale-icon)); }
+.grocery-row__toggle:active { background: var(--secondary-container); }
 
 /* ---------- Header ---------- */
 .topbar { padding: var(--space-5) var(--space-4) var(--space-3); }
@@ -103,7 +113,7 @@ button, textarea { font: inherit; color: inherit; }
 }
 .topbar__subtitle { color: var(--muted); font-size: 12px; line-height: 16px; margin-top: 2px; }
 .topbar__progress { align-items: center; margin-top: var(--space-4); }
-.progress__label { font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.progress__label { font-variant-numeric: tabular-nums; font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap; }
 .progress {
   flex: 1;
   height: 4px;
@@ -116,7 +126,6 @@ button, textarea { font: inherit; color: inherit; }
   height: 100%;
   background: var(--primary);
   transform-origin: left center;
-  transition: transform var(--motion-medium) var(--ease-out);
 }
 
 .notice {
@@ -143,8 +152,10 @@ button, textarea { font: inherit; color: inherit; }
 .sidebar { display: none; }
 
 @media (min-width: 1024px) {
-  .topbar, .notice { padding-left: var(--space-6); padding-right: var(--space-6); }
-  .notice { margin: 0 auto var(--space-3); }
+  /* 1136px = the 1200px layout minus its side padding, so header and content share their edges. */
+  .topbar { padding-left: var(--space-6); padding-right: var(--space-6); }
+  .topbar__inner { max-width: 1136px; }
+  .notice { width: calc(100% - 2 * var(--space-6)); max-width: 1136px; margin: 0 auto var(--space-3); }
   .topbar__title { font-size: 36px; line-height: 42px; letter-spacing: -0.5px; }
   .topbar__subtitle { font-size: 14px; line-height: 20px; }
   .layout {
@@ -262,76 +273,9 @@ button, textarea { font: inherit; color: inherit; }
   .card__title { font-size: 16px; line-height: 22px; }
 }
 
-/* ---------- Loader (brand_motion.md: loading state) ---------- */
-.slot-loader {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  background: var(--surface-low);
-}
-.slot-loader__status {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--muted);
-}
-.dots { display: inline-flex; gap: 4px; }
-.dots span {
-  width: 7px; height: 7px;
-  border-radius: 50%;
-  background: var(--primary);
-  animation: dot-pulse 900ms var(--ease-standard) infinite;
-}
-.dots span:nth-child(2) { animation-delay: 120ms; }
-.dots span:nth-child(3) { animation-delay: 240ms; }
-.slot-loader__cards {
-  flex: 1;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-3);
-}
-.shimmer-card {
-  display: grid;
-  align-content: start;
-  gap: var(--space-2);
-  padding-bottom: var(--space-3);
-  background: var(--surface);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-}
-.shimmer {
-  position: relative;
-  overflow: hidden;
-  background: var(--surface-high);
-  border-radius: 6px;
-}
-.shimmer::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.7), transparent);
-  transform: translateX(-100%);
-  animation: shimmer 1200ms linear infinite;
-}
-.shimmer--media { aspect-ratio: 4 / 3; border-radius: 0; }
-.shimmer--title { height: 14px; margin: 0 var(--space-3); width: 70%; }
-.shimmer--line { height: 10px; margin: 0 var(--space-3); width: 45%; }
-
-@keyframes dot-pulse {
-  0%, 100% { opacity: 0.3; transform: scale(0.8); }
-  40% { opacity: 1; transform: scale(1); }
-}
-@keyframes shimmer { to { transform: translateX(100%); } }
-
 /* ---------- Reveal ---------- */
-.reveal { animation: reveal var(--motion-medium) var(--ease-out) both; }
 @keyframes reveal {
-  from { opacity: 0; transform: translateY(8px); }
+  from { opacity: 0; transform: translateY(var(--motion-distance)); }
   to { opacity: 1; transform: none; }
 }
 
@@ -375,7 +319,6 @@ button, textarea { font: inherit; color: inherit; }
   cursor: pointer;
   border-radius: var(--radius-sm);
 }
-.grocery-row__toggle:hover { background: var(--surface-low); }
 .grocery-row__box {
   width: 20px; height: 20px;
   display: grid;
@@ -395,14 +338,14 @@ button, textarea { font: inherit; color: inherit; }
 .grocery__note { padding: var(--space-3); background: var(--secondary-container); color: var(--on-secondary-container); border-radius: var(--radius-md); }
 .grocery__actions { display: grid; gap: var(--space-2); }
 .grocery__hint { color: var(--muted); font-size: 12px; text-align: center; }
-.grocery__manual { display: grid; gap: var(--space-2); }
-.grocery__manual textarea {
+.manual-copy { display: grid; gap: var(--space-2); scroll-margin: var(--space-4) 0; }
+.manual-copy textarea {
   width: 100%;
   padding: var(--space-3);
   border: 1px solid var(--outline);
   border-radius: var(--radius-md);
   background: var(--surface-low);
-  font: 500 13px/20px ui-monospace, 'Source Code Pro', Consolas, monospace;
+  font: 500 16px/22px ui-monospace, 'Source Code Pro', Consolas, monospace;
 }
 
 /* ---------- Bottom bar (below 1024 px) ---------- */
@@ -418,6 +361,7 @@ button, textarea { font: inherit; color: inherit; }
   background: var(--surface);
   border-top: 1px solid var(--border);
 }
+@media (max-width: 1023px) { html { scroll-padding-bottom: 112px; } } /* keep focused controls clear of the bar */
 .bottombar__status { font-size: 12px; font-weight: 700; color: var(--muted); }
 @media (max-width: 380px) {
   .bottombar { flex-direction: column; align-items: stretch; text-align: center; gap: var(--space-2); }
@@ -440,7 +384,9 @@ button, textarea { font: inherit; color: inherit; }
   background: var(--surface);
   overflow-y: auto;
   overscroll-behavior: contain;
+  scroll-padding-top: 64px; /* keep focused controls clear of the floating close button */
 }
+.dialog__panel:has(.recipe__footer) { scroll-padding-bottom: 80px; } /* and of the sticky footer */
 .dialog--sheet {
   width: 100%;
   height: 100%;
@@ -473,7 +419,7 @@ button, textarea { font: inherit; color: inherit; }
 .sheet-body .sheet-title { padding-right: 56px; }
 
 .recipe { display: flex; flex-direction: column; min-height: 100%; }
-.recipe__hero { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--surface-mid); }
+.recipe__hero { position: relative; flex: none; width: 100%; aspect-ratio: 16 / 9; max-height: 42vh; overflow: hidden; background: var(--surface-mid); }
 .recipe__hero .dish-art { position: absolute; inset: 0; }
 .recipe__content { flex: 1; display: grid; gap: var(--space-3); padding: var(--space-5) var(--space-4); }
 .recipe__eyebrow { font-size: 12px; font-weight: 700; color: var(--secondary); }
@@ -493,10 +439,10 @@ button, textarea { font: inherit; color: inherit; }
 .recipe__ingredient-note { display: block; color: var(--muted); font-size: 12px; line-height: 1.4; margin-top: 2px; }
 .recipe__actions { display: grid; }
 .recipe__action-buttons { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-.recipe__download { text-decoration: none; }
-.recipe__actions > .recipe__note:not(:empty), .recipe__manual { margin-top: var(--space-2); }
-.recipe__manual { display: grid; gap: var(--space-2); }
-.recipe__manual textarea { width: 100%; min-width: 0; padding: var(--space-3); border: 1px solid var(--outline); border-radius: var(--radius-md); background: var(--surface-low); font: 500 13px/20px ui-monospace, 'Source Code Pro', Consolas, monospace; }
+.recipe__download { color: var(--primary); text-decoration: none; }
+.recipe__actions > .recipe__note:not(:empty), .recipe__actions > .manual-copy { margin-top: var(--space-2); }
+.recipe__source { display: inline-flex; align-items: center; min-height: var(--tap); color: var(--primary); }
+.recipe__tips { flex-direction: column; }
 .recipe__steps { display: grid; gap: var(--space-3); list-style: decimal; padding-inline-start: var(--space-5); }
 .recipe__steps li { padding-inline-start: var(--space-1); }
 .recipe__steps li::marker { color: var(--primary); font-weight: 700; }
@@ -532,11 +478,10 @@ button, textarea { font: inherit; color: inherit; }
 .confirm__actions { display: flex; justify-content: flex-end; gap: var(--space-2); margin-top: var(--space-2); flex-wrap: wrap; }
 
 @keyframes surface-enter {
-  from { opacity: 0; transform: translateY(8px); }
+  from { opacity: 0; transform: translateY(var(--motion-distance)); }
   to { opacity: 1; transform: none; }
 }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
-@keyframes fade-in-b { from { opacity: 0; } to { opacity: 1; } }
 
 /* ---------- Toast ---------- */
 .toast-region {
@@ -550,6 +495,9 @@ button, textarea { font: inherit; color: inherit; }
   pointer-events: none;
 }
 @media (min-width: 1024px) { .toast-region { bottom: var(--space-6); } }
+/* Inside a dialog: above its edge, and above the recipe footer. */
+.dialog .toast-region { position: absolute; bottom: calc(var(--space-3) + env(safe-area-inset-bottom)); }
+.dialog:has(.recipe__footer) .toast-region { bottom: calc(88px + env(safe-area-inset-bottom)); }
 .toast {
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-md);
@@ -562,16 +510,8 @@ button, textarea { font: inherit; color: inherit; }
 
 /* ---------- Reduced motion: same timing, fades only ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .btn:not(:disabled):hover { transform: none; }
-  /* No scaling: the new fill appears with a fade over the same 260 ms. */
-  .progress__fill { transition: none; }
-  /* Alternating names restart the fade on every change without remounting the bar. */
-  .progress__fill--odd { animation: fade-in var(--motion-medium) var(--ease-standard) both; }
-  .progress__fill--even { animation: fade-in-b var(--motion-medium) var(--ease-standard) both; }
-  .reveal, .toast { animation-name: fade-in; }
+  .btn:not(:disabled, [aria-disabled='true']):hover { transform: none; }
+  .btn:not(:disabled, [aria-disabled='true']):active { transform: none; }
+  .toast { animation-name: fade-in; }
   .dialog[open] { animation-name: fade-in; }
-  .dots span { animation-name: dot-fade; }
-  .shimmer::after { animation-name: shimmer-fade; transform: none; }
 }
-@keyframes dot-fade { 0%, 100% { opacity: 0.3; } 40% { opacity: 1; } }
-@keyframes shimmer-fade { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
