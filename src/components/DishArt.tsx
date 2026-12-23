@@ -1,7 +1,10 @@
 import type { Recipe, TaxonomyEntry } from '../domain/types';
 import { useState } from 'react';
 
-// Neutral local placeholder (engine: image_asset.fallback). No remote images, no photo rights needed.
+// Vite fingerprints these generated images and resolves the Pages subpath.
+const dishes = import.meta.glob<string>('../dishes/*.webp', { eager: true, import: 'default' });
+
+// Neutral placeholder for recipes without a usable image.
 const SPOTS = [
   { x: 128, y: 74, r: 20 },
   { x: 98, y: 96, r: 17 },
@@ -13,7 +16,11 @@ const SPOTS = [
 
 export function DishArt({ recipe, taxonomy }: { recipe: Recipe; taxonomy: Map<string, TaxonomyEntry> }) {
   const [failedPath, setFailedPath] = useState<string | null>(null);
-  const path = recipe.image?.local_path;
+  const photo = dishes[`../dishes/${recipe.id}.webp`];
+  if (photo && photo !== failedPath) {
+    return <img className="dish-art" src={photo} alt={recipe.title_nl} onError={() => setFailedPath(photo)} />;
+  }
+  const path = photo ? undefined : recipe.image?.local_path;
   if (path && path !== failedPath && /^recipe-images\/[a-f0-9]{64}\.(jpg|png|webp)$/.test(path)) {
     return <img className="dish-art" src={`${import.meta.env.BASE_URL}${path}`} alt={recipe.image?.alt_nl ?? ''} onError={() => setFailedPath(path)} />;
   }
