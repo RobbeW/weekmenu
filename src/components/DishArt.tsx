@@ -2,7 +2,9 @@ import type { Recipe, TaxonomyEntry } from '../domain/types';
 import { useState } from 'react';
 
 // Vite fingerprints these generated images and resolves the Pages subpath.
-const dishes = import.meta.glob<string>('../dishes/*.webp', { eager: true, import: 'default' });
+const dishes = import.meta.glob<string>('../dishes/**/*.webp', { eager: true, import: 'default' });
+// Account for the 4:3 cover crop on narrow screens and the desktop sidebar.
+const cardSizes = '(min-width: 1200px) 380px, (min-width: 1024px) calc(50vw - 236px), calc(56.25vw - 38px)';
 
 // Neutral placeholder for recipes without a usable image.
 const SPOTS = [
@@ -14,9 +16,22 @@ const SPOTS = [
   { x: 130, y: 112, r: 12 },
 ];
 
-export function DishArt({ recipe, taxonomy }: { recipe: Recipe; taxonomy: Map<string, TaxonomyEntry> }) {
+interface Props {
+  recipe: Recipe;
+  taxonomy: Map<string, TaxonomyEntry>;
+  cardPriority?: 'high' | 'auto';
+}
+
+export function DishArt({ recipe, taxonomy, cardPriority }: Props) {
   const [failedPath, setFailedPath] = useState<string | null>(null);
   const photo = dishes[`../dishes/${recipe.id}.webp`];
+  const small = dishes[`../dishes/420/${recipe.id}.webp`];
+  const large = dishes[`../dishes/840/${recipe.id}.webp`];
+  if (cardPriority && small && large && failedPath !== small && failedPath !== photo) {
+    return <img className="dish-art" alt={recipe.title_nl} fetchPriority={cardPriority}
+      sizes={cardSizes} srcSet={`${small} 420w, ${large} 840w`} src={small}
+      onError={() => setFailedPath(small)} />;
+  }
   if (photo && photo !== failedPath) {
     return <img className="dish-art" src={photo} alt={recipe.title_nl} onError={() => setFailedPath(photo)} />;
   }

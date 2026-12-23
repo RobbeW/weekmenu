@@ -43,6 +43,7 @@ export function MealSlot({ index, slot, recipes, taxonomy, sharedFor, onToggle, 
         <div className="slot__grid">
           {cards.map((r) => (
             <RecipeCard
+              priority={index === 0 ? 'high' : 'auto'}
               key={r.id}
               recipe={r}
               selected={slot.selected_id === r.id}

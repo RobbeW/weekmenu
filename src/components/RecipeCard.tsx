@@ -4,6 +4,7 @@ import { DishArt } from './DishArt';
 import { joinNl, metaLine } from './labels';
 
 interface Props {
+  priority: 'high' | 'auto';
   recipe: Recipe;
   selected: boolean;
   shared: string[];
@@ -12,12 +13,12 @@ interface Props {
   onDetails: (trigger: HTMLButtonElement) => void;
 }
 
-export function RecipeCard({ recipe, selected, shared, taxonomy, onToggle, onDetails }: Props) {
+export function RecipeCard({ recipe, selected, shared, taxonomy, onToggle, onDetails, priority }: Props) {
   const titleId = `title-${recipe.id}`;
   return (
     <article className={`card${selected ? ' is-selected' : ''}`} aria-labelledby={titleId}>
       <div className="card__media">
-        <DishArt recipe={recipe} taxonomy={taxonomy} />
+        <DishArt recipe={recipe} taxonomy={taxonomy} cardPriority={priority} />
         {selected && (
           <span className="card__badge">
             <Check size={14} strokeWidth={3} aria-hidden="true" />
